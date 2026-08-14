@@ -87,8 +87,8 @@ const COPY = {
 
     "closing.title": "开始使用",
     "closing.body":
-      "从 GitHub 下载解压后运行一次 <code>install.sh</code> 就装好了。纯听写完全在本机运行，不需要 API Key，也不需要联网。",
-    "closing.download": "下载最新版本",
+      "打开终端粘贴这一行。纯听写完全在本机运行，不需要 API Key，也不需要联网。",
+    "closing.download": "或手动下载 zip",
 
     "footer.built": "为 macOS 打造 · 需要 Apple Silicon",
     "footer.copy": "© 2026 OpenType",
@@ -175,8 +175,8 @@ const COPY = {
 
     "closing.title": "Get started",
     "closing.body":
-      "Download it from GitHub, unzip, and run <code>install.sh</code> once. Plain dictation runs entirely on your Mac — no API key, no network.",
-    "closing.download": "Download the latest release",
+      "Open Terminal and paste this one line. Plain dictation runs entirely on your Mac — no API key, no network.",
+    "closing.download": "or download the zip by hand",
 
     "footer.built": "Built for macOS · Apple Silicon required",
     "footer.copy": "© 2026 OpenType",

@@ -640,6 +640,38 @@ strong {
   gap: 1.1rem;
 }
 
+/* The install command. It is long and must never widen the page, so it scrolls
+   inside its own box rather than wrapping mid-URL. */
+.cmd {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 0.85rem 1.1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  text-align: left;
+}
+
+.cmd code {
+  white-space: pre;
+  font-size: 0.86rem;
+  color: var(--ink);
+}
+
+.closing__alt {
+  color: var(--ink-faint);
+  font-size: 0.9rem;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+.closing__alt:hover {
+  color: var(--ink-dim);
+  border-bottom-color: var(--line);
+}
+
 .closing__title {
   margin: 0;
   font-size: var(--step-2);

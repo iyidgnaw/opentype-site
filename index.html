@@ -292,16 +292,22 @@
         <div class="shell closing__inner">
           <h2 class="closing__title" data-i18n="closing.title">开始使用</h2>
           <p class="closing__body" data-i18n="closing.body">
-            从 GitHub 下载解压后运行一次 <code>install.sh</code> 就装好了。
-            纯听写完全在本机运行，不需要 API Key，也不需要联网。
+            打开终端粘贴这一行。纯听写完全在本机运行，不需要 API Key，也不需要联网。
           </p>
+
+          <div class="cmd">
+            <code
+              >curl -fsSL https://raw.githubusercontent.com/iyidgnaw/OpenType/main/scripts/install-release.sh | zsh</code
+            >
+          </div>
+
           <a
-            class="pill pill--primary"
+            class="closing__alt"
             href="https://github.com/iyidgnaw/OpenType/releases/latest"
             target="_blank"
             rel="noopener"
             data-i18n="closing.download"
-            >下载最新版本</a
+            >或手动下载 zip</a
           >
         </div>
       </section>
