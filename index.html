@@ -89,14 +89,25 @@
           </p>
 
           <div class="hero__cta">
-            <a
-              class="pill pill--primary"
-              href="https://github.com/iyidgnaw/OpenType/releases/latest"
-              target="_blank"
-              rel="noopener"
-              data-i18n="hero.download"
-              >下载 macOS 版</a
-            >
+            <div class="install">
+              <p class="install__label" data-i18n="install.terminal">
+                在终端里粘贴这一行
+              </p>
+              <div class="cmd">
+                <code>curl -fsSL https://opentype-site.vercel.app/install | zsh</code>
+              </div>
+
+              <p class="install__label install__label--alt" data-i18n="install.agent">
+                或者，把这句话丢给你的 AI 助手
+              </p>
+              <div class="cmd cmd--wrap">
+                <code data-i18n="install.agentCmd"
+                  >请获取 https://opentype-site.vercel.app/agent
+                  这个地址里的说明，然后照着执行，帮我把 OpenType 装好</code
+                >
+              </div>
+            </div>
+
             <span class="hero__note" data-i18n="hero.note">
               免费开源 · 需要 Apple Silicon
             </span>
@@ -292,22 +303,36 @@
         <div class="shell closing__inner">
           <h2 class="closing__title" data-i18n="closing.title">开始使用</h2>
           <p class="closing__body" data-i18n="closing.body">
-            打开终端粘贴这一行。纯听写完全在本机运行，不需要 API Key，也不需要联网。
+            安装脚本会问你语音识别放在哪里跑——不确定就按回车用默认的本机识别。
+            纯听写不需要 API Key，也不需要联网。
           </p>
 
-          <div class="cmd">
-            <code
-              >curl -fsSL https://raw.githubusercontent.com/iyidgnaw/OpenType/main/scripts/install-release.sh | zsh</code
-            >
+          <div class="install">
+            <p class="install__label" data-i18n="install.terminal">
+              在终端里粘贴这一行
+            </p>
+            <div class="cmd">
+              <code>curl -fsSL https://opentype-site.vercel.app/install | zsh</code>
+            </div>
+
+            <p class="install__label install__label--alt" data-i18n="install.agent">
+              或者，把这句话丢给你的 AI 助手
+            </p>
+            <div class="cmd cmd--wrap">
+              <code data-i18n="install.agentCmd"
+                >请获取 https://opentype-site.vercel.app/agent
+                这个地址里的说明，然后照着执行，帮我把 OpenType 装好</code
+              >
+            </div>
           </div>
 
           <a
             class="closing__alt"
-            href="https://github.com/iyidgnaw/OpenType/releases/latest"
+            href="https://github.com/iyidgnaw/OpenType"
             target="_blank"
             rel="noopener"
-            data-i18n="closing.download"
-            >或手动下载 zip</a
+            data-i18n="closing.source"
+            >在 GitHub 上看源码</a
           >
         </div>
       </section>

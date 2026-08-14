@@ -19,8 +19,12 @@ const COPY = {
     "hero.title": "把口语变成<br />可以直接用的文字",
     "hero.lede":
       "按住一个快捷键说话。松开之后，它可以直接转成文字、回答你的问题，或者把这件事交给 Agent 去做。",
-    "hero.download": "下载 macOS 版",
     "hero.note": "免费开源 · 需要 Apple Silicon",
+
+    "install.terminal": "在终端里粘贴这一行",
+    "install.agent": "或者，把这句话丢给你的 AI 助手",
+    "install.agentCmd":
+      "请获取 https://opentype-site.vercel.app/agent 这个地址里的说明，然后照着执行，帮我把 OpenType 装好",
     "hero.hudAlt": "OpenType 录音浮层示意",
     "hero.hudCaption": "把刚才那段会议记录整理成待办",
     "hero.hudMode": "Agent",
@@ -87,8 +91,8 @@ const COPY = {
 
     "closing.title": "开始使用",
     "closing.body":
-      "打开终端粘贴这一行。纯听写完全在本机运行，不需要 API Key，也不需要联网。",
-    "closing.download": "或手动下载 zip",
+      "安装脚本会问你语音识别放在哪里跑——不确定就按回车用默认的本机识别。纯听写不需要 API Key，也不需要联网。",
+    "closing.source": "在 GitHub 上看源码",
 
     "footer.built": "为 macOS 打造 · 需要 Apple Silicon",
     "footer.copy": "© 2026 OpenType",
@@ -106,8 +110,12 @@ const COPY = {
     "hero.title": "Speech that arrives<br />as usable text",
     "hero.lede":
       "Hold a hotkey and talk. Let go, and it becomes text, an answer to your question, or a task handed to an agent.",
-    "hero.download": "Download for macOS",
     "hero.note": "Free and open source · Apple Silicon required",
+
+    "install.terminal": "Paste this into Terminal",
+    "install.agent": "Or hand this sentence to your AI assistant",
+    "install.agentCmd":
+      "Please fetch the instructions at https://opentype-site.vercel.app/agent and follow them to install OpenType on this Mac for me",
     "hero.hudAlt": "Illustration of the OpenType recording overlay",
     "hero.hudCaption": "turn that meeting into a to-do list",
     "hero.hudMode": "Agent",
@@ -175,8 +183,8 @@ const COPY = {
 
     "closing.title": "Get started",
     "closing.body":
-      "Open Terminal and paste this one line. Plain dictation runs entirely on your Mac — no API key, no network.",
-    "closing.download": "or download the zip by hand",
+      "The installer asks where speech recognition should run — press Return for the on-device default if you are not sure. Plain dictation needs no API key and no network.",
+    "closing.source": "read the source on GitHub",
 
     "footer.built": "Built for macOS · Apple Silicon required",
     "footer.copy": "© 2026 OpenType",

@@ -640,8 +640,30 @@ strong {
   gap: 1.1rem;
 }
 
+/* Two ways in, stacked: the shell command, and the sentence you hand to an
+   agent. Same visual weight — neither is the fallback. */
+.install {
+  width: 100%;
+  max-width: 620px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  text-align: left;
+}
+
+.install__label {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ink-faint);
+}
+
+.install__label--alt {
+  margin-top: 0.9rem;
+}
+
 /* The install command. It is long and must never widen the page, so it scrolls
-   inside its own box rather than wrapping mid-URL. */
+   inside its own box rather than wrapping mid-URL. The agent sentence is prose
+   and wraps normally — see .cmd code below. */
 .cmd {
   width: 100%;
   max-width: 100%;
@@ -653,10 +675,25 @@ strong {
   text-align: left;
 }
 
+/* Sized so the install command fits the hero's column without scrolling —
+   a command that appears cut in half reads as broken. */
 .cmd code {
   white-space: pre;
-  font-size: 0.86rem;
+  font-size: 0.8rem;
   color: var(--ink);
+}
+
+/* The agent instruction is a sentence, not a command line: wrapping it is
+   correct, and a sentence that scrolled sideways would be unreadable.
+   `normal` rather than `pre-wrap` so the source's own indentation collapses
+   instead of showing up as gaps mid-sentence. */
+.cmd--wrap {
+  overflow-x: visible;
+}
+
+.cmd--wrap code {
+  white-space: normal;
+  word-break: break-word;
 }
 
 .closing__alt {
