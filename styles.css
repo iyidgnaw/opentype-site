@@ -1,0 +1,629 @@
+/* OpenType landing page.
+   Committed dark look: the product is a HUD that sits over whatever you are
+   already doing, and the page borrows that register. */
+
+:root {
+  --bg: #0b0d10;
+  --bg-alt: #0e1116;
+  --surface: #14181f;
+  --line: #232a34;
+  --line-soft: #1a2029;
+
+  --ink: #e9edf3;
+  --ink-dim: #a3adbb;
+  --ink-faint: #6b7686;
+
+  --accent: #6ee7c0;
+  --accent-deep: #2fbf95;
+
+  --shell: 1080px;
+  --radius: 14px;
+
+  --step-0: clamp(0.98rem, 0.94rem + 0.2vw, 1.06rem);
+  --step-1: clamp(1.12rem, 1.02rem + 0.4vw, 1.3rem);
+  --step-2: clamp(1.5rem, 1.28rem + 1vw, 2rem);
+  --step-3: clamp(2.1rem, 1.6rem + 2.4vw, 3.6rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  font-size: var(--step-0);
+  line-height: 1.68;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* One horizontal rhythm for every band on the page. */
+.shell {
+  width: 100%;
+  max-width: var(--shell);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 2.5rem);
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+  font-size: 0.88em;
+  color: var(--ink);
+  background: #1b212a;
+  border: 1px solid var(--line-soft);
+  border-radius: 5px;
+  padding: 0.1em 0.38em;
+  word-break: break-all;
+}
+
+strong {
+  color: var(--ink);
+  font-weight: 620;
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+}
+.skip:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 10;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+
+/* ── ambient wave field ────────────────────────────────────────────── */
+
+/* Fixed rather than scrolling with the page: the waves should feel like they
+   are behind the whole product, not attached to one section. z-index -1 keeps
+   them above the body's flat background and below every bit of content. */
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ambient__band {
+  position: absolute;
+  left: 0;
+  /* Twice the viewport so a -50% shift lands on an identical crest: the loop
+     has to be seamless or it reads as a jump every cycle. */
+  width: 200%;
+  height: 46vh;
+  min-height: 320px;
+  fill: var(--accent);
+  will-change: transform;
+}
+
+.ambient__band--a {
+  bottom: 6%;
+  opacity: 0.055;
+  animation: drift 34s linear infinite;
+}
+
+.ambient__band--b {
+  bottom: 22%;
+  opacity: 0.035;
+  /* Reversed, and not a neat multiple of A's duration, so the two never lock
+     into a visible repeating pattern. */
+  animation: drift 53s linear infinite reverse;
+}
+
+.ambient__band--c {
+  bottom: -8%;
+  opacity: 0.045;
+  animation: drift 79s linear infinite;
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* ── top bar ───────────────────────────────────────────────────────── */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: saturate(150%) blur(14px);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.topbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 58px;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 640;
+  letter-spacing: -0.01em;
+}
+
+.wordmark__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.lang {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.lang__btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink-dim);
+  font: inherit;
+  font-size: 0.84rem;
+  line-height: 1;
+  padding: 0.42rem 0.78rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.lang__btn:hover {
+  color: var(--ink);
+}
+
+.lang__btn[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+  color: var(--accent);
+}
+
+.lang__btn:focus-visible,
+.pill:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ── hero ──────────────────────────────────────────────────────────── */
+
+.hero {
+  position: relative;
+  padding-block: clamp(3.5rem, 9vw, 7rem) clamp(3rem, 7vw, 5.5rem);
+  overflow: hidden;
+}
+
+/* A single soft bloom behind the headline, not a gradient wash over
+   everything: it should read as one light source. */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -40% 0 auto;
+  height: 620px;
+  background: radial-gradient(
+    ellipse 60% 50% at 50% 40%,
+    color-mix(in srgb, var(--accent) 12%, transparent),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.hero__inner {
+  position: relative;
+}
+
+/* Two columns once there is room: the HUD becomes the hero's visual anchor
+   instead of floating under a half-empty band. */
+@media (min-width: 940px) {
+  .hero__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    column-gap: clamp(2.5rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+
+  .hero__inner > :not(.hud) {
+    grid-column: 1;
+  }
+
+  .hero .hud {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    margin-top: 0;
+    max-width: none;
+  }
+}
+
+.eyebrow {
+  margin: 0 0 1.1rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.hero__title {
+  margin: 0;
+  font-size: var(--step-3);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  font-weight: 680;
+  max-width: 18ch;
+}
+
+.hero__lede {
+  margin: 1.35rem 0 0;
+  font-size: var(--step-1);
+  color: var(--ink-dim);
+  max-width: 46ch;
+}
+
+.hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 2.1rem;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.15rem;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 560;
+  letter-spacing: 0.01em;
+}
+
+.pill--soon {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.pill--soon::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: breathe 2.6s ease-in-out infinite;
+}
+
+.hero__note {
+  font-size: 0.9rem;
+  color: var(--ink-faint);
+}
+
+/* ── the HUD echo ──────────────────────────────────────────────────── */
+
+.hud {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  margin-top: clamp(2.75rem, 6vw, 4.5rem);
+  padding: 0.95rem 1.15rem;
+  max-width: 520px;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 24px 60px -28px rgba(0, 0, 0, 0.9);
+}
+
+.hud__wave {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 26px;
+  flex: none;
+}
+
+.hud__wave i {
+  display: block;
+  width: 3px;
+  height: 30%;
+  border-radius: 2px;
+  background: var(--accent);
+  opacity: 0.85;
+  animation: wave 1.15s ease-in-out infinite;
+}
+
+/* Irregular delays and heights: an evenly-stepped bar chart reads as a
+   loading spinner, not as someone speaking. */
+.hud__wave i:nth-child(1)  { animation-delay: 0.00s; --peak: 55%; }
+.hud__wave i:nth-child(2)  { animation-delay: 0.32s; --peak: 90%; }
+.hud__wave i:nth-child(3)  { animation-delay: 0.12s; --peak: 40%; }
+.hud__wave i:nth-child(4)  { animation-delay: 0.48s; --peak: 100%; }
+.hud__wave i:nth-child(5)  { animation-delay: 0.20s; --peak: 62%; }
+.hud__wave i:nth-child(6)  { animation-delay: 0.60s; --peak: 78%; }
+.hud__wave i:nth-child(7)  { animation-delay: 0.06s; --peak: 45%; }
+.hud__wave i:nth-child(8)  { animation-delay: 0.40s; --peak: 95%; }
+.hud__wave i:nth-child(9)  { animation-delay: 0.26s; --peak: 52%; }
+.hud__wave i:nth-child(10) { animation-delay: 0.54s; --peak: 84%; }
+.hud__wave i:nth-child(11) { animation-delay: 0.16s; --peak: 38%; }
+.hud__wave i:nth-child(12) { animation-delay: 0.44s; --peak: 68%; }
+
+.hud__caption {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.95rem;
+  color: var(--ink-dim);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hud__mode {
+  flex: none;
+  font-size: 0.74rem;
+  font-weight: 560;
+  letter-spacing: 0.03em;
+  color: var(--ink-faint);
+  background: rgba(255, 255, 255, 0.055);
+  border-radius: 999px;
+  padding: 0.24rem 0.6rem;
+}
+
+@keyframes wave {
+  0%,
+  100% {
+    height: 22%;
+  }
+  50% {
+    height: var(--peak, 80%);
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* ── sections ──────────────────────────────────────────────────────── */
+
+.section {
+  padding-block: clamp(3.25rem, 8vw, 6rem);
+  border-top: 1px solid var(--line-soft);
+}
+
+.section--alt {
+  /* Translucent, so the wave field stays continuous across the page instead
+     of vanishing under alternating bands. */
+  background: color-mix(in srgb, var(--bg-alt) 82%, transparent);
+}
+
+.section__title {
+  margin: 0;
+  font-size: var(--step-2);
+  line-height: 1.2;
+  letter-spacing: -0.018em;
+  font-weight: 660;
+}
+
+.section__lede {
+  margin: 0.85rem 0 0;
+  color: var(--ink-dim);
+  max-width: 52ch;
+}
+
+/* ── modes ─────────────────────────────────────────────────────────── */
+
+.modes {
+  display: grid;
+  gap: 1rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+
+.mode {
+  position: relative;
+  padding: 1.6rem 1.5rem 1.75rem;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.mode__num {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--accent-deep);
+}
+
+.mode__name {
+  margin: 0.6rem 0 0.7rem;
+  font-size: var(--step-1);
+  font-weight: 640;
+  letter-spacing: -0.012em;
+}
+
+.mode__body {
+  margin: 0;
+  color: var(--ink-dim);
+  font-size: 0.96rem;
+}
+
+/* ── feature grid ──────────────────────────────────────────────────── */
+
+/* Discrete bordered cards rather than one hairline-separated slab: the card
+   count will never divide evenly into every column count, and a slab leaves
+   the leftover cells showing as visible empty holes. */
+.grid {
+  display: grid;
+  gap: 1rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 268px), 1fr));
+}
+
+.card {
+  padding: 1.45rem 1.4rem 1.6rem;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.card__title {
+  margin: 0 0 0.55rem;
+  font-size: 1.02rem;
+  font-weight: 620;
+  letter-spacing: -0.008em;
+}
+
+.card__body {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--ink-dim);
+}
+
+/* ── privacy ───────────────────────────────────────────────────────── */
+
+.privacy {
+  display: grid;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 900px) {
+  .privacy {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  }
+}
+
+.facts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 1px;
+  background: var(--line-soft);
+  border-block: 1px solid var(--line-soft);
+}
+
+.fact {
+  display: grid;
+  gap: 0.3rem 1.5rem;
+  padding: 1.1rem 0.15rem;
+  background: var(--bg);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 620px) {
+  .fact {
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    align-items: baseline;
+  }
+}
+
+.fact__k {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-deep);
+}
+
+.fact__v {
+  color: var(--ink-dim);
+  font-size: 0.95rem;
+}
+
+/* ── closing ───────────────────────────────────────────────────────── */
+
+.closing__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.1rem;
+}
+
+.closing__title {
+  margin: 0;
+  font-size: var(--step-2);
+  letter-spacing: -0.018em;
+  font-weight: 660;
+}
+
+.closing__body {
+  margin: 0;
+  color: var(--ink-dim);
+  max-width: 44ch;
+}
+
+/* ── footer ────────────────────────────────────────────────────────── */
+
+.footer {
+  border-top: 1px solid var(--line-soft);
+  padding-block: 2rem;
+}
+
+.footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  font-size: 0.86rem;
+  color: var(--ink-faint);
+}
+
+.footer__sep {
+  opacity: 0.5;
+}
+
+/* ── motion ────────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hud__wave i,
+  .pill--soon::before,
+  .ambient__band {
+    animation: none;
+  }
+  /* Without motion the bars must still read as a waveform rather than
+     collapsing into one flat line. */
+  .hud__wave i {
+    height: var(--peak, 60%);
+  }
+}
