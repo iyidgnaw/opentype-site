@@ -50,3 +50,13 @@ The page describes what the app actually does today, including its limits —
 that the agent can run real commands, that Ask and Agent send text to a model
 provider the user configures, and that there is no public release yet. Keep it
 that way when editing: an overclaim here is a promise someone else has to keep.
+
+## Short install URLs
+
+`/install` and `/agent` are rewrites (see `vercel.json`) pointing at
+`scripts/install-release.sh` and `docs/onboarding/coding-agent-setup-prompt.md`
+in the [OpenType repo](https://github.com/iyidgnaw/OpenType). They exist so the
+two install one-liners on this page stay short enough to read aloud, while the
+app repo remains the single source of truth for both. Note that `vercel.json`
+is strict JSON — an unrecognised top-level key (a `"comment"`, say) fails the
+deployment rather than being ignored.
