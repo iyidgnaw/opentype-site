@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-CN" data-lang="zh">
+<html lang="en" data-lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>OpenType — 本地优先的 macOS 语音输入</title>
+    <title>OpenType — local-first voice input for macOS</title>
     <meta
       name="description"
       content="OpenType is a local-first macOS voice input tool. Hold a hotkey and speak: transcribe it, ask a question, or hand a task to an agent."
@@ -37,7 +37,7 @@
       </svg>
     </div>
 
-    <a class="skip" href="#main" data-i18n="skip">跳到主要内容</a>
+    <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
     <header class="topbar">
       <div class="shell topbar__inner">
@@ -62,10 +62,10 @@
           </a>
 
           <div class="lang" role="group" aria-label="Language / 语言">
-            <button type="button" class="lang__btn" data-set-lang="zh" aria-pressed="true">
+            <button type="button" class="lang__btn" data-set-lang="zh" aria-pressed="false">
               中文
             </button>
-            <button type="button" class="lang__btn" data-set-lang="en" aria-pressed="false">
+            <button type="button" class="lang__btn" data-set-lang="en" aria-pressed="true">
               EN
             </button>
           </div>
@@ -77,51 +77,37 @@
       <!-- ── hero ─────────────────────────────────────────────────────── -->
       <section class="hero">
         <div class="shell hero__inner">
-          <p class="eyebrow" data-i18n="hero.eyebrow">macOS · Apple Silicon · 本地优先</p>
+          <p class="eyebrow" data-i18n="hero.eyebrow">macOS · Apple Silicon · Local-first</p>
 
-          <h1 class="hero__title" data-i18n="hero.title">
-            把口语变成<br />可以直接用的文字
-          </h1>
+          <h1 class="hero__title" data-i18n="hero.title">Speech that arrives<br />as usable text</h1>
 
-          <p class="hero__lede" data-i18n="hero.lede">
-            按住一个快捷键说话。松开之后，它可以直接转成文字、回答你的问题，
-            或者把这件事交给 Agent 去做。
-          </p>
+          <p class="hero__lede" data-i18n="hero.lede">Hold a hotkey and talk. Let go, and it becomes text, an answer to your question, or a task handed to an agent.</p>
 
           <div class="hero__cta">
             <div class="install">
-              <p class="install__label" data-i18n="install.terminal">
-                在终端里粘贴这一行
-              </p>
+              <p class="install__label" data-i18n="install.terminal">Paste this into Terminal</p>
               <div class="cmd">
                 <code>curl -fsSL https://opentype-site.vercel.app/install | zsh</code>
               </div>
 
-              <p class="install__label install__label--alt" data-i18n="install.agent">
-                或者，把这句话丢给你的 AI 助手
-              </p>
+              <p class="install__label install__label--alt" data-i18n="install.agent">Or hand this sentence to your AI assistant</p>
               <div class="cmd cmd--wrap">
                 <code data-i18n="install.agentCmd"
-                  >请获取 https://opentype-site.vercel.app/agent
-                  这个地址里的说明，然后照着执行，帮我把 OpenType 装好</code
+                  >Please fetch the instructions at https://opentype-site.vercel.app/agent and follow them to install OpenType on this Mac for me</code
                 >
               </div>
             </div>
 
-            <span class="hero__note" data-i18n="hero.note">
-              免费开源 · 需要 Apple Silicon
-            </span>
+            <span class="hero__note" data-i18n="hero.note">Free and open source · Apple Silicon required</span>
           </div>
 
           <!-- Echoes the app's own recording pill: a bottom-centre HUD that
                listens, then morphs into the answer. -->
-          <div class="hud" role="img" data-i18n-label="hero.hudAlt" aria-label="OpenType 录音浮层示意">
+          <div class="hud" role="img" data-i18n-label="hero.hudAlt" aria-label="Illustration of the OpenType recording overlay">
             <div class="hud__wave" aria-hidden="true">
               <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
             </div>
-            <span class="hud__caption" data-i18n="hero.hudCaption">
-              把刚才那段会议记录整理成待办
-            </span>
+            <span class="hud__caption" data-i18n="hero.hudCaption">turn that meeting into a to-do list</span>
             <span class="hud__mode" data-i18n="hero.hudMode">Agent</span>
           </div>
         </div>
@@ -130,40 +116,26 @@
       <!-- ── three modes ──────────────────────────────────────────────── -->
       <section class="section" id="modes">
         <div class="shell">
-          <h2 class="section__title" data-i18n="modes.title">一个快捷键，三种模式</h2>
-          <p class="section__lede" data-i18n="modes.lede">
-            录音时说一句「Agent 模式」之类的口令，就能临时切换这一次的模式。
-          </p>
+          <h2 class="section__title" data-i18n="modes.title">One hotkey, three modes</h2>
+          <p class="section__lede" data-i18n="modes.lede">Say something like “agent mode” mid-recording and this one takes that mode instead.</p>
 
           <div class="modes">
             <article class="mode">
               <span class="mode__num">01</span>
-              <h3 class="mode__name" data-i18n="modes.transcribe.name">听写</h3>
-              <p class="mode__body" data-i18n="modes.transcribe.body">
-                纯转写，<strong>完全不经过任何大模型</strong>——听到什么就是什么。
-                Direct 直接写入当前输入框；Review 先停在一个可编辑的浮窗里，
-                选中说错的词再按一次快捷键，说「这个应该是 PayPal」，
-                只有被选中的那一段会被替换。
-              </p>
+              <h3 class="mode__name" data-i18n="modes.transcribe.name">Transcribe</h3>
+              <p class="mode__body" data-i18n="modes.transcribe.body">Straight transcription, with <strong>no model in the loop at all</strong> — what it heard is what you get. Direct writes into the field you were typing in; Review parks the text in an editable panel first, where you can select a misheard word, press the hotkey again, say “that should be PayPal”, and only that selection is replaced.</p>
             </article>
 
             <article class="mode">
               <span class="mode__num">02</span>
-              <h3 class="mode__name" data-i18n="modes.ask.name">问答</h3>
-              <p class="mode__body" data-i18n="modes.ask.body">
-                说出问题，浮窗里直接给答案。需要时它会自己联网搜索并注明来源。
-                答案只留在浮窗和剪贴板，永远不会自动写进你正在打字的地方。
-              </p>
+              <h3 class="mode__name" data-i18n="modes.ask.name">Ask</h3>
+              <p class="mode__body" data-i18n="modes.ask.body">Speak a question, get the answer in the overlay. It will search the web when that genuinely helps, and cite what it used. The answer stays in the overlay and on your clipboard — it never types itself into whatever you had open.</p>
             </article>
 
             <article class="mode">
               <span class="mode__num">03</span>
               <h3 class="mode__name" data-i18n="modes.agent.name">Agent</h3>
-              <p class="mode__body" data-i18n="modes.agent.body">
-                说出一件事，交给它去做。它有真实的手——shell、Python、
-                读文件、搜索目录、联网——也接得上你自己的 MCP 工具。
-                做完只给你一份草稿，<strong>永远不会替你按下回车</strong>。
-              </p>
+              <p class="mode__body" data-i18n="modes.agent.body">Speak a task and hand it over. It has real hands — shell, Python, reading files, searching directories, the web — plus any MCP tools you connect. What comes back is a draft: it <strong>never presses send for you</strong>.</p>
             </article>
           </div>
         </div>
@@ -172,80 +144,52 @@
       <!-- ── features ─────────────────────────────────────────────────── -->
       <section class="section section--alt" id="features">
         <div class="shell">
-          <h2 class="section__title" data-i18n="features.title">细节里的东西</h2>
+          <h2 class="section__title" data-i18n="features.title">The details</h2>
 
           <div class="grid">
             <article class="card">
-              <h3 class="card__title" data-i18n="features.local.title">识别默认不出本机</h3>
-              <p class="card__body" data-i18n="features.local.body">
-                默认用 MLX-Whisper 在你的 Apple Silicon 上离线识别，音频不发去任何服务器，
-                识别完就删掉。也可以在设置里改成远程识别地址。
-              </p>
+              <h3 class="card__title" data-i18n="features.local.title">Recognition stays on your Mac</h3>
+              <p class="card__body" data-i18n="features.local.body">MLX-Whisper transcribes offline on your Apple Silicon by default. The audio goes to no server and is deleted once it has been read. You can point it at a remote endpoint instead, if you want to.</p>
             </article>
 
             <article class="card">
-              <h3 class="card__title" data-i18n="features.provider.title">模型是你自己的</h3>
-              <p class="card__body" data-i18n="features.provider.body">
-                填你自己的 Anthropic 或任何 OpenAI 兼容服务（DeepSeek、OpenAI、自建都行）。
-                填完先 Test Connection，然后从拉回来的模型列表里挑，不用盲填模型名。
-              </p>
+              <h3 class="card__title" data-i18n="features.provider.title">Your model, your key</h3>
+              <p class="card__body" data-i18n="features.provider.body">Bring Anthropic or anything speaking the OpenAI protocol — DeepSeek, OpenAI, your own server. Test the connection, then pick from the model list it fetches, instead of typing a model name and hoping.</p>
             </article>
 
             <article class="card">
-              <h3 class="card__title" data-i18n="features.hotkey.title">快捷键随你</h3>
-              <p class="card__body" data-i18n="features.hotkey.body">
-                长按左 Option、长按 fn、双击 Ctrl／Option／Shift，或者 ⌃⇧Space 这类组合键。
-                菜单栏点一下只弹出紧凑的模式切换器，不会糊你一脸窗口。
-              </p>
+              <h3 class="card__title" data-i18n="features.hotkey.title">Your hotkey</h3>
+              <p class="card__body" data-i18n="features.hotkey.body">Hold left Option, hold fn, double-tap Ctrl / Option / Shift, or a chord like ⌃⇧Space. Clicking the menu bar opens a compact mode switcher, not a window in your face.</p>
             </article>
 
             <article class="card">
-              <h3 class="card__title" data-i18n="features.memory.title">它会记住你的术语</h3>
-              <p class="card__body" data-i18n="features.memory.body">
-                直接对它说「记住我说 PayPal 的时候是指那家公司」，
-                这些术语和关于你的事实存在本机，之后问答和 Agent 回答时都会带上。
-              </p>
+              <h3 class="card__title" data-i18n="features.memory.title">It remembers your terms</h3>
+              <p class="card__body" data-i18n="features.memory.body">Tell it “remember that when I say PayPal I mean the company”. Your terms and the facts about you stay on this machine, and Ask and Agent draw on them when they answer.</p>
             </article>
 
             <article class="card">
-              <h3 class="card__title" data-i18n="features.thread.title">追问就是追问</h3>
-              <p class="card__body" data-i18n="features.thread.body">
-                问答和 Agent 各有自己的会话列表。打开一条旧的再说话，
-                就是在这条会话上接着说，而不是从头开始——是真的多轮上下文。
-              </p>
+              <h3 class="card__title" data-i18n="features.thread.title">A follow-up is a follow-up</h3>
+              <p class="card__body" data-i18n="features.thread.body">Ask and Agent each keep their own threads. Open an old one and speak again and you are continuing that conversation, not starting over — real multi-turn context, not string concatenation.</p>
             </article>
 
             <article class="card">
-              <h3 class="card__title" data-i18n="features.stop.title">随时可以叫停</h3>
-              <p class="card__body" data-i18n="features.stop.body">
-                跑偏的 Agent 任务，一键停止——正在跑的那条命令会被真的杀掉，
-                不是只把窗口关掉假装无事发生。老实说：同一批里已经排队的后续调用
-                目前仍可能跑完，这是个已知缺陷。
-              </p>
+              <h3 class="card__title" data-i18n="features.stop.title">Stoppable, actually</h3>
+              <p class="card__body" data-i18n="features.stop.body">An agent run heading the wrong way stops on one click — the command it is running is genuinely killed, not just hidden behind a closed window. Honestly though: calls already queued in the same batch can still finish. That is a known defect.</p>
             </article>
 
             <article class="card">
-              <h3 class="card__title" data-i18n="features.ask.title">不确定它会问你</h3>
-              <p class="card__body" data-i18n="features.ask.body">
-                「把桌面那个 PDF 发给他」——桌面上有三个 PDF 的时候，
-                它会停下来问你是哪一个，而不是挑一个赌运气。
-              </p>
+              <h3 class="card__title" data-i18n="features.ask.title">It asks when it is unsure</h3>
+              <p class="card__body" data-i18n="features.ask.body">“Send him that PDF on my desktop” — with three PDFs there, it stops and asks which one rather than picking one and hoping.</p>
             </article>
 
             <article class="card">
-              <h3 class="card__title" data-i18n="features.live.title">说话时看得见</h3>
-              <p class="card__body" data-i18n="features.live.body">
-                录音时浮层里有实时字幕预览和跟着音量走的声波，
-                知道它确实在听。最终结果仍以正式识别为准，预览只是预览。
-              </p>
+              <h3 class="card__title" data-i18n="features.live.title">You can see it listening</h3>
+              <p class="card__body" data-i18n="features.live.body">While you speak the overlay shows a live caption and a waveform driven by your own volume, so you know it is hearing you. The real transcription still decides the final text — the preview is only a preview.</p>
             </article>
 
             <article class="card">
-              <h3 class="card__title" data-i18n="features.audit.title">每一次都留痕</h3>
-              <p class="card__body" data-i18n="features.audit.body">
-                每次识别、每次纠正、每次完成或取消，都会追加写进本机一份不可修改的审计日志。
-                原始音频本身不保留。
-              </p>
+              <h3 class="card__title" data-i18n="features.audit.title">Everything leaves a trace</h3>
+              <p class="card__body" data-i18n="features.audit.body">Every recognition, every correction, every completion or cancellation is appended to a local, immutable audit log. The audio itself is not kept.</p>
             </article>
           </div>
         </div>
@@ -255,46 +199,30 @@
       <section class="section" id="privacy">
         <div class="shell privacy">
           <div>
-            <h2 class="section__title" data-i18n="privacy.title">「本地优先」具体是什么意思</h2>
-            <p class="section__lede" data-i18n="privacy.lede">
-              与其含糊地说「我们重视隐私」，不如说清楚什么东西在什么时候会离开这台电脑。
-            </p>
+            <h2 class="section__title" data-i18n="privacy.title">What “local-first” actually means here</h2>
+            <p class="section__lede" data-i18n="privacy.lede">Rather than saying “we care about your privacy”, here is exactly what leaves this machine, and when.</p>
           </div>
 
           <ul class="facts">
             <li class="fact">
-              <span class="fact__k" data-i18n="privacy.audio.k">音频</span>
-              <span class="fact__v" data-i18n="privacy.audio.v">
-                默认只在本机识别，识别完删除。只有你主动改成远程识别，音频才会发到你自己填的那个地址。
-              </span>
+              <span class="fact__k" data-i18n="privacy.audio.k">Audio</span>
+              <span class="fact__v" data-i18n="privacy.audio.v">Transcribed on-device by default and deleted afterwards. It only travels if you deliberately switch recognition to a remote endpoint you configured yourself.</span>
             </li>
             <li class="fact">
-              <span class="fact__k" data-i18n="privacy.text.k">文字</span>
-              <span class="fact__v" data-i18n="privacy.text.v">
-                只有「问答」和「Agent」两种模式会把文字发给你自己配置的模型服务。
-                「听写」模式完全不经过大模型。
-              </span>
+              <span class="fact__k" data-i18n="privacy.text.k">Text</span>
+              <span class="fact__v" data-i18n="privacy.text.v">Only Ask and Agent send text to the model provider you configured. Transcribe never touches a model at all.</span>
             </li>
             <li class="fact">
-              <span class="fact__k" data-i18n="privacy.data.k">数据</span>
-              <span class="fact__v" data-i18n="privacy.data.v">
-                历史、会话、记忆、审计日志全部存在你自己的
-                <code>~/Library/Application Support/</code> 下，没有账号，没有云端同步。
-              </span>
+              <span class="fact__k" data-i18n="privacy.data.k">Data</span>
+              <span class="fact__v" data-i18n="privacy.data.v">History, threads, memory and audit logs all live under your own <code>~/Library/Application Support/</code>. No account, no cloud sync.</span>
             </li>
             <li class="fact">
-              <span class="fact__k" data-i18n="privacy.key.k">API Key</span>
-              <span class="fact__v" data-i18n="privacy.key.v">
-                存在本机、仅当前账户可读的配置文件里，不进代码仓库、不进日志，界面上只显示掩码。
-              </span>
+              <span class="fact__k" data-i18n="privacy.key.k">API key</span>
+              <span class="fact__v" data-i18n="privacy.key.v">Kept in a local config file readable only by your account. Never in the repository, never in logs, and masked wherever it is shown.</span>
             </li>
             <li class="fact">
               <span class="fact__k" data-i18n="privacy.agent.k">Agent</span>
-              <span class="fact__v" data-i18n="privacy.agent.v">
-                结果永远只是草稿：复制到剪贴板，绝不自动发送、发布或替你执行。
-                但它确实能在你的电脑上运行命令，<strong>没有沙箱，也不会在执行前向你确认</strong>——
-                请把它当作一个有完整权限的助手来用。
-              </span>
+              <span class="fact__v" data-i18n="privacy.agent.v">Results are always drafts: copied to your clipboard, never sent, published or executed on your behalf. It does genuinely run commands on your Mac, though, <strong>with no sandbox and no confirmation prompt</strong> — treat it as an assistant with real access.</span>
             </li>
           </ul>
         </div>
@@ -303,27 +231,19 @@
       <!-- ── closing ──────────────────────────────────────────────────── -->
       <section class="section closing">
         <div class="shell closing__inner">
-          <h2 class="closing__title" data-i18n="closing.title">开始使用</h2>
-          <p class="closing__body" data-i18n="closing.body">
-            安装脚本会问你语音识别放在哪里跑——不确定就按回车用默认的本机识别。
-            纯听写不需要 API Key，也不需要联网。
-          </p>
+          <h2 class="closing__title" data-i18n="closing.title">Get started</h2>
+          <p class="closing__body" data-i18n="closing.body">The installer asks where speech recognition should run — press Return for the on-device default if you are not sure. Plain dictation needs no API key and no network.</p>
 
           <div class="install">
-            <p class="install__label" data-i18n="install.terminal">
-              在终端里粘贴这一行
-            </p>
+            <p class="install__label" data-i18n="install.terminal">Paste this into Terminal</p>
             <div class="cmd">
               <code>curl -fsSL https://opentype-site.vercel.app/install | zsh</code>
             </div>
 
-            <p class="install__label install__label--alt" data-i18n="install.agent">
-              或者，把这句话丢给你的 AI 助手
-            </p>
+            <p class="install__label install__label--alt" data-i18n="install.agent">Or hand this sentence to your AI assistant</p>
             <div class="cmd cmd--wrap">
               <code data-i18n="install.agentCmd"
-                >请获取 https://opentype-site.vercel.app/agent
-                这个地址里的说明，然后照着执行，帮我把 OpenType 装好</code
+                >Please fetch the instructions at https://opentype-site.vercel.app/agent and follow them to install OpenType on this Mac for me</code
               >
             </div>
           </div>
@@ -334,7 +254,7 @@
             target="_blank"
             rel="noopener"
             data-i18n="closing.source"
-            >在 GitHub 上看源码</a
+            >read the source on GitHub</a
           >
         </div>
       </section>
@@ -342,7 +262,7 @@
 
     <footer class="footer">
       <div class="shell footer__inner">
-        <span data-i18n="footer.built">为 macOS 打造 · 需要 Apple Silicon</span>
+        <span data-i18n="footer.built">Built for macOS · Apple Silicon required</span>
         <span class="footer__sep" aria-hidden="true">·</span>
         <span data-i18n="footer.copy">© 2026 OpenType</span>
       </div>

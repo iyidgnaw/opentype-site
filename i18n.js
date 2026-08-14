@@ -195,19 +195,21 @@ const STORAGE_KEY = "opentype.lang";
 const SUPPORTED = Object.keys(COPY);
 
 /**
- * A stored choice wins; otherwise follow the browser. Anything that is not a
- * Chinese locale gets English, because English is the safer default for a
- * reader we know nothing about.
+ * English is the default for everyone; a stored choice is the only thing that
+ * overrides it. Deliberately not sniffing navigator.language: the page ships
+ * English inline, so following the browser would rewrite the whole page on
+ * load for some visitors and not others, and one predictable default is
+ * easier to reason about than a per-visitor guess. Switching is one click and
+ * is remembered.
  */
 function initialLang() {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved && SUPPORTED.includes(saved)) return saved;
   } catch {
-    // Private browsing or a blocked store: fall through to the browser hint.
+    // Private browsing or a blocked store: fall through to the default.
   }
-  const preferred = navigator.languages?.[0] ?? navigator.language ?? "en";
-  return preferred.toLowerCase().startsWith("zh") ? "zh" : "en";
+  return "en";
 }
 
 function apply(lang) {
