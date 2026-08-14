@@ -51,15 +51,15 @@ const COPY = {
     "features.hotkey.title": "快捷键随你",
     "features.hotkey.body":
       "长按左 Option、长按 fn、双击 Ctrl／Option／Shift，或者 ⌃⇧Space 这类组合键。菜单栏点一下只弹出紧凑的模式切换器，不会糊你一脸窗口。",
-    "features.memory.title": "它会记住你的说法",
+    "features.memory.title": "它会记住你的术语",
     "features.memory.body":
-      "直接对它说「记住我说 PayPal 的时候是指那家公司」，这些术语和关于你的事实存在本机，下次识别和回答都会用上。",
+      "直接对它说「记住我说 PayPal 的时候是指那家公司」，这些术语和关于你的事实存在本机，之后问答和 Agent 回答时都会带上。",
     "features.thread.title": "追问就是追问",
     "features.thread.body":
       "问答和 Agent 各有自己的会话列表。打开一条旧的再说话，就是在这条会话上接着说，而不是从头开始——是真的多轮上下文。",
     "features.stop.title": "随时可以叫停",
     "features.stop.body":
-      "跑偏的 Agent 任务，一键停止——正在跑的命令会被真的杀掉，不是只把窗口关掉假装无事发生。",
+      "跑偏的 Agent 任务，一键停止——正在跑的那条命令会被真的杀掉，不是只把窗口关掉假装无事发生。老实说：同一批里已经排队的后续调用目前仍可能跑完，这是个已知缺陷。",
     "features.ask.title": "不确定它会问你",
     "features.ask.body":
       "「把桌面那个 PDF 发给他」——桌面上有三个 PDF 的时候，它会停下来问你是哪一个，而不是挑一个赌运气。",
@@ -87,7 +87,7 @@ const COPY = {
       "存在本机、仅当前账户可读的配置文件里，不进代码仓库、不进日志，界面上只显示掩码。",
     "privacy.agent.k": "Agent",
     "privacy.agent.v":
-      "结果永远只是草稿：复制到剪贴板，绝不自动发送、发布或替你执行。但它确实能在你的电脑上运行命令——请把它当作一个有权限的助手来用。",
+      "结果永远只是草稿：复制到剪贴板，绝不自动发送、发布或替你执行。但它确实能在你的电脑上运行命令，<strong>没有沙箱，也不会在执行前向你确认</strong>——请把它当作一个有完整权限的助手来用。",
 
     "closing.title": "开始使用",
     "closing.body":
@@ -143,15 +143,15 @@ const COPY = {
     "features.hotkey.title": "Your hotkey",
     "features.hotkey.body":
       "Hold left Option, hold fn, double-tap Ctrl / Option / Shift, or a chord like ⌃⇧Space. Clicking the menu bar opens a compact mode switcher, not a window in your face.",
-    "features.memory.title": "It learns how you say things",
+    "features.memory.title": "It remembers your terms",
     "features.memory.body":
-      "Tell it “remember that when I say PayPal I mean the company”. Your terms and the facts about you stay on this machine, and both recognition and answers use them next time.",
+      "Tell it “remember that when I say PayPal I mean the company”. Your terms and the facts about you stay on this machine, and Ask and Agent draw on them when they answer.",
     "features.thread.title": "A follow-up is a follow-up",
     "features.thread.body":
       "Ask and Agent each keep their own threads. Open an old one and speak again and you are continuing that conversation, not starting over — real multi-turn context, not string concatenation.",
     "features.stop.title": "Stoppable, actually",
     "features.stop.body":
-      "An agent run heading the wrong way stops on one click — the command it is running is genuinely killed, not just hidden behind a closed window.",
+      "An agent run heading the wrong way stops on one click — the command it is running is genuinely killed, not just hidden behind a closed window. Honestly though: calls already queued in the same batch can still finish. That is a known defect.",
     "features.ask.title": "It asks when it is unsure",
     "features.ask.body":
       "“Send him that PDF on my desktop” — with three PDFs there, it stops and asks which one rather than picking one and hoping.",
@@ -179,7 +179,7 @@ const COPY = {
       "Kept in a local config file readable only by your account. Never in the repository, never in logs, and masked wherever it is shown.",
     "privacy.agent.k": "Agent",
     "privacy.agent.v":
-      "Results are always drafts: copied to your clipboard, never sent, published or executed on your behalf. It can genuinely run commands on your Mac, though — treat it as an assistant with real access.",
+      "Results are always drafts: copied to your clipboard, never sent, published or executed on your behalf. It does genuinely run commands on your Mac, though, <strong>with no sandbox and no confirmation prompt</strong> — treat it as an assistant with real access.",
 
     "closing.title": "Get started",
     "closing.body":
