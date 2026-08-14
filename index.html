@@ -46,13 +46,29 @@
           OpenType
         </span>
 
-        <div class="lang" role="group" aria-label="Language / 语言">
-          <button type="button" class="lang__btn" data-set-lang="zh" aria-pressed="true">
-            中文
-          </button>
-          <button type="button" class="lang__btn" data-set-lang="en" aria-pressed="false">
-            EN
-          </button>
+        <div class="topbar__actions">
+          <!-- data-i18n sits on the inner span, not the anchor: the i18n pass
+               replaces innerHTML, which would wipe the icon. -->
+          <a
+            class="ghlink"
+            href="https://github.com/iyidgnaw/OpenType"
+            target="_blank"
+            rel="noopener"
+          >
+            <svg class="ghlink__mark" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+              <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+            </svg>
+            <span class="ghlink__label" data-i18n="nav.github">GitHub</span>
+          </a>
+
+          <div class="lang" role="group" aria-label="Language / 语言">
+            <button type="button" class="lang__btn" data-set-lang="zh" aria-pressed="true">
+              中文
+            </button>
+            <button type="button" class="lang__btn" data-set-lang="en" aria-pressed="false">
+              EN
+            </button>
+          </div>
         </div>
       </div>
     </header>
@@ -73,9 +89,16 @@
           </p>
 
           <div class="hero__cta">
-            <span class="pill pill--soon" data-i18n="hero.soon">敬请期待</span>
+            <a
+              class="pill pill--primary"
+              href="https://github.com/iyidgnaw/OpenType/releases/latest"
+              target="_blank"
+              rel="noopener"
+              data-i18n="hero.download"
+              >下载 macOS 版</a
+            >
             <span class="hero__note" data-i18n="hero.note">
-              还在打磨中，暂未开放下载。
+              免费开源 · 需要 Apple Silicon
             </span>
           </div>
 
@@ -267,12 +290,19 @@
       <!-- ── closing ──────────────────────────────────────────────────── -->
       <section class="section closing">
         <div class="shell closing__inner">
-          <h2 class="closing__title" data-i18n="closing.title">还在打磨</h2>
+          <h2 class="closing__title" data-i18n="closing.title">开始使用</h2>
           <p class="closing__body" data-i18n="closing.body">
-            OpenType 目前还没有对外发行的版本。这个页面先立在这里，
-            等它足够好用了，下载入口会出现在这里。
+            从 GitHub 下载解压后运行一次 <code>install.sh</code> 就装好了。
+            纯听写完全在本机运行，不需要 API Key，也不需要联网。
           </p>
-          <span class="pill pill--soon" data-i18n="closing.soon">敬请期待</span>
+          <a
+            class="pill pill--primary"
+            href="https://github.com/iyidgnaw/OpenType/releases/latest"
+            target="_blank"
+            rel="noopener"
+            data-i18n="closing.download"
+            >下载最新版本</a
+          >
         </div>
       </section>
     </main>

@@ -13,12 +13,14 @@ const COPY = {
 
     skip: "跳到主要内容",
 
+    "nav.github": "GitHub",
+
     "hero.eyebrow": "macOS · Apple Silicon · 本地优先",
     "hero.title": "把口语变成<br />可以直接用的文字",
     "hero.lede":
       "按住一个快捷键说话。松开之后，它可以直接转成文字、回答你的问题，或者把这件事交给 Agent 去做。",
-    "hero.soon": "敬请期待",
-    "hero.note": "还在打磨中，暂未开放下载。",
+    "hero.download": "下载 macOS 版",
+    "hero.note": "免费开源 · 需要 Apple Silicon",
     "hero.hudAlt": "OpenType 录音浮层示意",
     "hero.hudCaption": "把刚才那段会议记录整理成待办",
     "hero.hudMode": "Agent",
@@ -83,10 +85,10 @@ const COPY = {
     "privacy.agent.v":
       "结果永远只是草稿：复制到剪贴板，绝不自动发送、发布或替你执行。但它确实能在你的电脑上运行命令——请把它当作一个有权限的助手来用。",
 
-    "closing.title": "还在打磨",
+    "closing.title": "开始使用",
     "closing.body":
-      "OpenType 目前还没有对外发行的版本。这个页面先立在这里，等它足够好用了，下载入口会出现在这里。",
-    "closing.soon": "敬请期待",
+      "从 GitHub 下载解压后运行一次 <code>install.sh</code> 就装好了。纯听写完全在本机运行，不需要 API Key，也不需要联网。",
+    "closing.download": "下载最新版本",
 
     "footer.built": "为 macOS 打造 · 需要 Apple Silicon",
     "footer.copy": "© 2026 OpenType",
@@ -98,12 +100,14 @@ const COPY = {
 
     skip: "Skip to content",
 
+    "nav.github": "GitHub",
+
     "hero.eyebrow": "macOS · Apple Silicon · Local-first",
     "hero.title": "Speech that arrives<br />as usable text",
     "hero.lede":
       "Hold a hotkey and talk. Let go, and it becomes text, an answer to your question, or a task handed to an agent.",
-    "hero.soon": "Coming soon",
-    "hero.note": "Still being polished — no download yet.",
+    "hero.download": "Download for macOS",
+    "hero.note": "Free and open source · Apple Silicon required",
     "hero.hudAlt": "Illustration of the OpenType recording overlay",
     "hero.hudCaption": "turn that meeting into a to-do list",
     "hero.hudMode": "Agent",
@@ -169,10 +173,10 @@ const COPY = {
     "privacy.agent.v":
       "Results are always drafts: copied to your clipboard, never sent, published or executed on your behalf. It can genuinely run commands on your Mac, though — treat it as an assistant with real access.",
 
-    "closing.title": "Still being built",
+    "closing.title": "Get started",
     "closing.body":
-      "OpenType has no public release yet. This page is here first; when it is good enough to hand over, the download will appear here.",
-    "closing.soon": "Coming soon",
+      "Download it from GitHub, unzip, and run <code>install.sh</code> once. Plain dictation runs entirely on your Mac — no API key, no network.",
+    "closing.download": "Download the latest release",
 
     "footer.built": "Built for macOS · Apple Silicon required",
     "footer.copy": "© 2026 OpenType",
