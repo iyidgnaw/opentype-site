@@ -544,6 +544,247 @@ strong {
   }
 }
 
+/* ── main demo ─────────────────────────────────────────────────────── */
+
+.demo-section {
+  padding-block: 0 clamp(2rem, 5vw, 3.5rem);
+}
+
+.demo {
+  width: 100%;
+}
+
+/* The whole 16:9 stage is the click target — same pattern as a video
+   thumbnail — so the play affordance doesn't compete with a separate hit
+   area. `all: unset` strips the browser's button chrome; everything after
+   it re-declares only what the stage actually needs. */
+.demo__stage {
+  all: unset;
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: calc(var(--radius) + 4px);
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 70% 60% at 30% 20%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 60%),
+    linear-gradient(155deg, var(--surface), var(--bg-alt));
+  border: 1px solid var(--line);
+}
+
+.demo__stage:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.demo__waves {
+  position: absolute;
+  left: 1.5rem;
+  bottom: 1.4rem;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 34px;
+  opacity: 0.3;
+}
+
+.demo__waves i {
+  display: block;
+  width: 4px;
+  height: 30%;
+  border-radius: 2px;
+  background: var(--accent);
+  animation: wave 1.35s ease-in-out infinite;
+}
+
+.demo__waves i:nth-child(1) { animation-delay: 0.00s; --peak: 55%; }
+.demo__waves i:nth-child(2) { animation-delay: 0.30s; --peak: 95%; }
+.demo__waves i:nth-child(3) { animation-delay: 0.12s; --peak: 45%; }
+.demo__waves i:nth-child(4) { animation-delay: 0.46s; --peak: 80%; }
+.demo__waves i:nth-child(5) { animation-delay: 0.22s; --peak: 60%; }
+.demo__waves i:nth-child(6) { animation-delay: 0.55s; --peak: 70%; }
+
+.demo__play {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #06251c;
+  box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.75);
+  transition: transform 0.16s ease, background 0.16s ease;
+}
+
+.demo__play svg {
+  margin-left: 3px; /* optically centre the triangle in the circle */
+}
+
+.demo__stage:hover .demo__play {
+  transform: scale(1.06);
+  background: color-mix(in srgb, var(--accent) 88%, #fff);
+}
+
+.demo__video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: calc(var(--radius) + 4px);
+  border: 1px solid var(--line);
+  background: #000;
+}
+
+.demo__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-top: 0.9rem;
+}
+
+.demo__label {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink-dim);
+}
+
+.demo__sound {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  color: var(--ink-faint);
+}
+
+/* ── mode clips ────────────────────────────────────────────────────── */
+
+.clip {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 1.15rem;
+  border-radius: 10px;
+  overflow: hidden;
+  background: linear-gradient(160deg, var(--surface), var(--bg-alt));
+  border: 1px solid var(--line-soft);
+}
+
+.clip__badge {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.7rem;
+  z-index: 1;
+  font-size: 0.72rem;
+  font-weight: 620;
+  letter-spacing: 0.1em;
+  color: var(--accent-deep);
+  background: color-mix(in srgb, var(--bg) 65%, transparent);
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+}
+
+.clip__stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-faint);
+}
+
+.clip__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.clip__wave {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 22px;
+}
+
+.clip__wave i {
+  display: block;
+  width: 3px;
+  height: 30%;
+  border-radius: 2px;
+  background: var(--accent);
+  opacity: 0.55;
+  animation: wave 1.3s ease-in-out infinite;
+}
+
+.clip__wave i:nth-child(1) { animation-delay: 0.00s; --peak: 50%; }
+.clip__wave i:nth-child(2) { animation-delay: 0.28s; --peak: 90%; }
+.clip__wave i:nth-child(3) { animation-delay: 0.10s; --peak: 40%; }
+.clip__wave i:nth-child(4) { animation-delay: 0.42s; --peak: 100%; }
+.clip__wave i:nth-child(5) { animation-delay: 0.18s; --peak: 58%; }
+.clip__wave i:nth-child(6) { animation-delay: 0.50s; --peak: 75%; }
+.clip__wave i:nth-child(7) { animation-delay: 0.06s; --peak: 42%; }
+.clip__wave i:nth-child(8) { animation-delay: 0.36s; --peak: 85%; }
+
+.clip__icon {
+  opacity: 0.7;
+}
+
+.clip__tag {
+  position: absolute;
+  bottom: 0.55rem;
+  right: 0.65rem;
+  font-size: 0.68rem;
+  color: var(--ink-faint);
+  background: color-mix(in srgb, var(--bg) 65%, transparent);
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+}
+
+/* ── agent safety notice ───────────────────────────────────────────── */
+
+.notice {
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  padding: 1rem 1.2rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--line));
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+}
+
+.notice__icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 0.05rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.notice__body {
+  margin: 0;
+  color: var(--ink-dim);
+  font-size: 0.93rem;
+}
+
+.notice__body strong {
+  color: var(--ink);
+}
+
 /* ── sections ──────────────────────────────────────────────────────── */
 
 .section {
@@ -588,16 +829,10 @@ strong {
   border-radius: var(--radius);
 }
 
-.mode__num {
-  display: block;
-  font-size: 0.76rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  color: var(--accent-deep);
-}
-
+/* The "01/02/03" numeral moved onto the clip badge (see .clip__badge above);
+   .mode itself no longer carries a separate number element. */
 .mode__name {
-  margin: 0.6rem 0 0.7rem;
+  margin: 0 0 0.7rem;
   font-size: var(--step-1);
   font-weight: 640;
   letter-spacing: -0.012em;
@@ -643,55 +878,12 @@ strong {
 
 /* ── privacy ───────────────────────────────────────────────────────── */
 
-.privacy {
-  display: grid;
-  gap: clamp(2rem, 5vw, 3.5rem);
-  align-items: start;
-  grid-template-columns: minmax(0, 1fr);
-}
-
-@media (min-width: 900px) {
-  .privacy {
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  }
-}
-
-.facts {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: 1px;
-  background: var(--line-soft);
-  border-block: 1px solid var(--line-soft);
-}
-
-.fact {
-  display: grid;
-  gap: 0.3rem 1.5rem;
-  padding: 1.1rem 0.15rem;
-  background: var(--bg);
-  grid-template-columns: minmax(0, 1fr);
-}
-
-@media (min-width: 620px) {
-  .fact {
-    grid-template-columns: 7.5rem minmax(0, 1fr);
-    align-items: baseline;
-  }
-}
-
-.fact__k {
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--accent-deep);
-}
-
-.fact__v {
+/* Was a two-column title + five-fact list; compressed to one line, so it's
+   just a title and a paragraph now — no grid needed. */
+.privacy__line {
+  margin: 0.85rem 0 0;
   color: var(--ink-dim);
-  font-size: 0.95rem;
+  max-width: 68ch;
 }
 
 /* ── closing ───────────────────────────────────────────────────────── */
@@ -737,6 +929,32 @@ strong {
   border: 1px solid var(--line);
   border-radius: 10px;
   text-align: left;
+  /* The command doesn't always fit its column (the hero's two-column layout
+     can leave it narrower than the line is long), so this box needs to be
+     able to scroll — but the platform's default scrollbar renders as a
+     solid, full-width bar under the command, which reads as a rendering
+     glitch on the page's single most important element. A thin, tinted
+     scrollbar keeps the affordance without the artifact; Firefox and
+     WebKit need it stated twice. */
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+.cmd::-webkit-scrollbar {
+  height: 6px;
+}
+
+.cmd::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.cmd::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 999px;
+}
+
+.cmd::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-faint);
 }
 
 /* Sized so the install command fits the hero's column without scrolling —
@@ -960,12 +1178,19 @@ strong {
   }
   .hud__wave i,
   .pill--soon::before,
-  .ambient__band {
+  .ambient__band,
+  .demo__waves i,
+  .clip__wave i {
     animation: none;
   }
   /* Without motion the bars must still read as a waveform rather than
      collapsing into one flat line. */
-  .hud__wave i {
+  .hud__wave i,
+  .demo__waves i,
+  .clip__wave i {
     height: var(--peak, 60%);
+  }
+  .demo__stage:hover .demo__play {
+    transform: none;
   }
 }

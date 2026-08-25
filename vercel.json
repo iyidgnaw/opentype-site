@@ -20,7 +20,7 @@
       ]
     },
     {
-      "source": "/(styles.css|i18n.js|favicon.svg)",
+      "source": "/(styles.css|i18n.js|demo.js|favicon.svg)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=3600, must-revalidate" }
       ]

@@ -117,6 +117,51 @@
         </div>
       </section>
 
+      <!-- ── main demo ────────────────────────────────────────────────── -->
+      <!--
+        No demo video exists yet. `.demo` and every `.clip` below carry an
+        empty `data-video-src`, so nothing on this page issues a network
+        request for a file that doesn't exist — what renders instead is a
+        designed placeholder (poster-style gradient + play affordance here,
+        a silent looping mock inside each mode card).
+
+        To drop in the real files later: set `data-video-src="videos/<name>.mp4"`
+        (and, on `.demo` only, optionally `data-poster-src="videos/<name>.jpg"`)
+        on the element. `demo.js` does the rest the moment that attribute is
+        non-empty — nothing else in this file needs to change.
+      -->
+      <section class="section demo-section" id="demo">
+        <div class="shell">
+          <div class="demo" data-video-src="" data-poster-src="">
+            <button
+              type="button"
+              class="demo__stage"
+              data-i18n-label="demo.playAria"
+              aria-label="Play the OpenType demo. Has sound."
+            >
+              <span class="demo__waves" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i><i></i>
+              </span>
+              <span class="demo__play" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+                  <path fill="currentColor" d="M8 5v14l11-7z" />
+                </svg>
+              </span>
+            </button>
+
+            <div class="demo__foot">
+              <p class="demo__label" data-i18n="demo.label">One continuous take, start to finish — has sound.</p>
+              <span class="demo__sound">
+                <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                  <path fill="currentColor" d="M5 9v6h4l5 5V4L9 9H5Zm11.5 3a4.5 4.5 0 0 0-2.5-4.03v8.06A4.5 4.5 0 0 0 16.5 12Z" />
+                </svg>
+                <span data-i18n="demo.soundTag">Has sound</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- ── three modes ──────────────────────────────────────────────── -->
       <section class="section" id="modes">
         <div class="shell">
@@ -125,22 +170,54 @@
 
           <div class="modes">
             <article class="mode">
-              <span class="mode__num">01</span>
+              <div class="clip clip--transcribe" data-video-src="" data-poster-src="">
+                <span class="clip__badge" aria-hidden="true">01</span>
+                <div class="clip__stage">
+                  <span class="clip__wave" aria-hidden="true">
+                    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                  </span>
+                </div>
+                <span class="clip__tag" data-i18n="modes.clipMuted" data-i18n-label="modes.transcribe.clipAlt">Silent · loops</span>
+              </div>
               <h3 class="mode__name" data-i18n="modes.transcribe.name">Transcribe</h3>
-              <p class="mode__body" data-i18n="modes.transcribe.body">Straight transcription, with <strong>no model in the loop at all</strong> — what it heard is what you get. Direct writes into the field you were typing in; Review parks the text in an editable panel first, where you can select a misheard word, press the hotkey again, say “that should be PayPal”, and only that selection is replaced.</p>
+              <p class="mode__body" data-i18n="modes.transcribe.body">Straight transcription, with <strong>no model in the loop at all</strong> — what it heard is what you get. Direct writes straight into the field you were typing in; Review stops in an editable panel first, so you can fix a misheard word before it lands.</p>
             </article>
 
             <article class="mode">
-              <span class="mode__num">02</span>
+              <div class="clip clip--ask" data-video-src="" data-poster-src="">
+                <span class="clip__badge" aria-hidden="true">02</span>
+                <div class="clip__stage">
+                  <svg class="clip__icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.6" />
+                    <path d="M8 16v4l5-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <span class="clip__tag" data-i18n="modes.clipMuted" data-i18n-label="modes.ask.clipAlt">Silent · loops</span>
+              </div>
               <h3 class="mode__name" data-i18n="modes.ask.name">Ask</h3>
               <p class="mode__body" data-i18n="modes.ask.body">Speak a question, get the answer in the overlay. It will search the web when that genuinely helps, and cite what it used. The answer stays in the overlay and on your clipboard — it never types itself into whatever you had open.</p>
             </article>
 
             <article class="mode">
-              <span class="mode__num">03</span>
+              <div class="clip clip--agent" data-video-src="" data-poster-src="">
+                <span class="clip__badge" aria-hidden="true">03</span>
+                <div class="clip__stage">
+                  <svg class="clip__icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6" />
+                    <path d="M7 9l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M12 15h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                  </svg>
+                </div>
+                <span class="clip__tag" data-i18n="modes.clipMuted" data-i18n-label="modes.agent.clipAlt">Silent · loops</span>
+              </div>
               <h3 class="mode__name" data-i18n="modes.agent.name">Agent</h3>
               <p class="mode__body" data-i18n="modes.agent.body">Speak a task and hand it over. It has real hands — shell, Python, reading files, searching directories, the web — plus any MCP tools you connect. What comes back is a draft: it <strong>never presses send for you</strong>.</p>
             </article>
+          </div>
+
+          <div class="notice" role="note">
+            <span class="notice__icon" aria-hidden="true">!</span>
+            <p class="notice__body" data-i18n="modes.agentNotice">Agent mode runs real shell commands, Python and file edits on your Mac — no sandbox, and no confirmation prompt for most of them. What it hands back is always a draft: copied to your clipboard, never sent, published or executed on your behalf.</p>
           </div>
         </div>
       </section>
@@ -162,39 +239,10 @@
             </article>
 
             <article class="card">
-              <h3 class="card__title" data-i18n="features.hotkey.title">Your hotkey</h3>
-              <p class="card__body" data-i18n="features.hotkey.body">Hold left Option, hold fn, double-tap Ctrl / Option / Shift, or a chord like ⌃⇧Space. Clicking the menu bar opens a compact mode switcher, not a window in your face.</p>
-            </article>
-
-            <article class="card">
               <h3 class="card__title" data-i18n="features.memory.title">It remembers your terms</h3>
               <p class="card__body" data-i18n="features.memory.body">Tell it “remember that when I say PayPal I mean the company”. Your terms and the facts about you stay on this machine, and Ask and Agent draw on them when they answer.</p>
             </article>
 
-            <article class="card">
-              <h3 class="card__title" data-i18n="features.thread.title">A follow-up is a follow-up</h3>
-              <p class="card__body" data-i18n="features.thread.body">Ask and Agent each keep their own threads. Open an old one and speak again and you are continuing that conversation, not starting over — real multi-turn context, not string concatenation.</p>
-            </article>
-
-            <article class="card">
-              <h3 class="card__title" data-i18n="features.stop.title">Stoppable, actually</h3>
-              <p class="card__body" data-i18n="features.stop.body">An agent run heading the wrong way stops on one click — the command it is running is genuinely killed, not just hidden behind a closed window. Honestly though: calls already queued in the same batch can still finish. That is a known defect.</p>
-            </article>
-
-            <article class="card">
-              <h3 class="card__title" data-i18n="features.ask.title">It asks when it is unsure</h3>
-              <p class="card__body" data-i18n="features.ask.body">“Send him that PDF on my desktop” — with three PDFs there, it stops and asks which one rather than picking one and hoping.</p>
-            </article>
-
-            <article class="card">
-              <h3 class="card__title" data-i18n="features.live.title">You can see it listening</h3>
-              <p class="card__body" data-i18n="features.live.body">While you speak the overlay shows a live caption and a waveform driven by your own volume, so you know it is hearing you. The real transcription still decides the final text — the preview is only a preview.</p>
-            </article>
-
-            <article class="card">
-              <h3 class="card__title" data-i18n="features.audit.title">Everything leaves a trace</h3>
-              <p class="card__body" data-i18n="features.audit.body">Every recognition, every correction, every completion or cancellation is appended to a local, immutable audit log. The audio itself is not kept.</p>
-            </article>
           </div>
         </div>
       </section>
@@ -202,33 +250,8 @@
       <!-- ── privacy ──────────────────────────────────────────────────── -->
       <section class="section" id="privacy">
         <div class="shell privacy">
-          <div>
-            <h2 class="section__title" data-i18n="privacy.title">What “local-first” actually means here</h2>
-            <p class="section__lede" data-i18n="privacy.lede">Rather than saying “we care about your privacy”, here is exactly what leaves this machine, and when.</p>
-          </div>
-
-          <ul class="facts">
-            <li class="fact">
-              <span class="fact__k" data-i18n="privacy.audio.k">Audio</span>
-              <span class="fact__v" data-i18n="privacy.audio.v">Transcribed on-device by default and deleted afterwards. It only travels if you deliberately switch recognition to a remote endpoint you configured yourself.</span>
-            </li>
-            <li class="fact">
-              <span class="fact__k" data-i18n="privacy.text.k">Text</span>
-              <span class="fact__v" data-i18n="privacy.text.v">Only Ask and Agent send text to the model provider you configured. Transcribe never touches a model at all.</span>
-            </li>
-            <li class="fact">
-              <span class="fact__k" data-i18n="privacy.data.k">Data</span>
-              <span class="fact__v" data-i18n="privacy.data.v">History, threads, memory and audit logs all live under your own <code>~/Library/Application Support/</code>. No account, no cloud sync.</span>
-            </li>
-            <li class="fact">
-              <span class="fact__k" data-i18n="privacy.key.k">API key</span>
-              <span class="fact__v" data-i18n="privacy.key.v">Kept in a local config file readable only by your account. Never in the repository, never in logs, and masked wherever it is shown.</span>
-            </li>
-            <li class="fact">
-              <span class="fact__k" data-i18n="privacy.agent.k">Agent</span>
-              <span class="fact__v" data-i18n="privacy.agent.v">Results are always drafts: copied to your clipboard, never sent, published or executed on your behalf. It does genuinely run commands on your Mac, though, <strong>with no sandbox and no confirmation prompt</strong> — treat it as an assistant with real access.</span>
-            </li>
-          </ul>
+          <h2 class="section__title" data-i18n="privacy.title">What “local-first” actually means here</h2>
+          <p class="privacy__line" data-i18n="privacy.line">Audio is transcribed on-device by default and deleted after; only Ask and Agent ever send text, and only to the model provider you configured — Transcribe never touches a model. Everything else, history, memory, your API key, stays in a local file under your own account, with no cloud sync.</p>
         </div>
       </section>
 
@@ -273,5 +296,6 @@
     </footer>
 
     <script src="i18n.js"></script>
+    <script src="demo.js"></script>
   </body>
 </html>
