@@ -1,693 +1,580 @@
-# OpenType demo recording scripts
+# OpenType 演示录制脚本
 
-Four demos for the landing page, recorded against **OpenType 1.2.0** on this
-Mac. Everything below is checked against the app's source (`Sources/OpenType`,
-`sidecar/`) and `USER_GUIDE.md`, not guessed — where behavior needed live
-verification, the note says so explicitly.
+针对本机上的 **OpenType 1.2.0** 录制四条演示。以下内容全部核对过应用源码
+（`Sources/OpenType`、`sidecar/`）和 `USER_GUIDE.md`，不是凭空猜的——需要现场
+验证的行为，会明确写出来。
 
-**Record everything with the interface language set to English**
-(`Settings → General → Interface language → English`). A Chinese pass can be
-recorded later off these same scripts — the spoken lines, beats and setup are
-language-independent; only that one toggle and the words you speak change.
+**全程用英文界面录制**（`Settings → General → Interface language → English`）。
+中文版之后可以照着同一份脚本另录一遍——台词、节拍和布局都是语言无关的，只有
+这一个开关和你说的话会变。
 
-Do not touch `index.html` / `styles.css` / `i18n.js` — that's a separate,
-parallel task. This file is the shooting script only.
+不要动 `index.html` / `styles.css` / `i18n.js`——那是另一项并行任务。这份文件
+只是拍摄脚本。
 
-**Revision history, so the reasoning behind the current shape is legible:**
-1. First pass built the main hero video around the correction-and-remember
-   loop. Wrong — that's a Transcribe-only feature, and scoping the hero to it
-   sells one mode as if it were the whole product.
-2. Second pass moved the loop out but still gave it 3 of 5 beats (setup,
-   correction, and the closing "proof it stuck" callback), with Agent sitting
-   fourth. Still a correction-loop video that visits the other modes.
-3. **This pass: the hero is three weighted acts — Transcribe (shortest), Ask
-   (middle), Agent (the climax, longest, strongest ending) — connected by two
-   visible mode-switch beats.** The correction loop lives entirely in the
-   Transcribe short clip now, not in the hero at all, not even trimmed down.
-   See Demo 1's "Two decisions" section for why, spelled out rather than
-   silently resolved.
+**修订历史，把之前的推理过程留下来：**
+1. 第一版把主视频围绕纠错-记住循环搭建。错了——那只是 Transcribe 模式的一个
+   功能，把 hero 视频的范围收窄到它，等于把一个模式当成了整个产品来卖。
+2. 第二版把这个循环挪出来了，但还是占了 5 个节拍里的 3 个（准备、纠错、结尾
+   "证明它真的记住了"的回访），Agent 排第四。依然是一个顺路探访其他模式的纠
+   错循环视频。
+3. **这一版：hero 视频是三个权重不等的幕——Transcribe（最短）、Ask（中间）、
+   Agent（高潮，最长，收尾最有力）——由两个可见的模式切换节拍连接起来。** 纠
+   错循环现在完全放在 Transcribe 的短片里，不在 hero 视频里出现，一点都不剪
+   进去。为什么，见 Demo 1 的"两个决定"一节，写清楚了，而不是悄悄定下来。
 
-This pass also folds in the recording tool decision: **Screen Studio**, not
-QuickTime. That changes what "must be visible" can mean in practice — see the
-Screen Studio setup below and the per-act shot list in Demo 1.
+这一版还把录制工具的决定并进来了：**Screen Studio**，不是 QuickTime。这改变
+了"必须可见"在实践中的含义——见下面的 Screen Studio 设置和 Demo 1 里每一幕
+的分镜表。
 
 ---
 
-## Before you record anything (applies to all four)
+## 录制前准备（四条都适用）
 
-- **App**: OpenType.app running from `/Applications`, version 1.2.0, sidecar
-  healthy (menu bar popover shows no connection warning).
-- **Interface language**: `Settings → General → Interface language → English`.
-- **Hotkey preset**: leave it on the default, **Left Option** (`Settings →
-  Shortcut → Launch shortcut`). It shows as "Hold ⌥ to talk" in the UI and
-  every beat below assumes it. If you use a different preset, the physical
-  gesture in each beat is the same shape — hold to talk, double-tap for
-  hands-free, hold + tap Tab to cycle mode — just substitute your key.
-- **Menu bar icon visible**, and it's the only unfamiliar icon up there you'd
-  mind being seen — the full menu bar will be in frame for the hero video.
-- **Display**: run at a resolution that lets you crop cleanly to 16:9 later
-  (see Recording mechanics). Don't scale the display to something tiny to
-  "fit more" — text in Settings and in the recognized-text overlay needs to
-  stay legible after a 16:9 crop and a later downscale for the page.
-- **Do not reduce transparency/motion** in macOS Accessibility settings for
-  this recording — the panels' real motion (the listening pill, the morph
-  into a result card, the mode badge flipping) is part of what sells the
-  product.
-- **Clean state before every take**: quit any apps you don't want visible,
-  close unrelated browser tabs, and check the target app's window for
-  anything personal (real file names, other people's names, prior chat
-  history) before you hit record. See "What to avoid capturing" at the end.
+- **App**：从 `/Applications` 运行的 OpenType.app，1.2.0 版本，sidecar 健康
+  （菜单栏弹出面板不显示连接警告）。
+- **界面语言**：`Settings → General → Interface language → English`。
+- **快捷键预设**：保持默认，**Left Option**（`Settings → Shortcut → Launch
+  shortcut`）。界面里显示为 "Hold ⌥ to talk"，下面每个节拍都是按这个来写的。
+  如果你用别的预设，每个节拍里的实际动作是一样的形状——按住说话、双击进入免
+  提、按住并按 Tab 切换模式——换成你自己的键就行。
+- **菜单栏图标可见**，而且它是菜单栏上唯一你会介意被看到的陌生图标——hero
+  视频里整条菜单栏都会入镜。
+- **显示器**：用一个之后能干净裁成 16:9 的分辨率（见"录制机制"）。不要为了
+  "塞下更多东西"把显示器缩得很小——Settings 里的文字和识别文字浮层，裁成
+  16:9 之后再降采样放到官网上，仍然要清晰可读。
+- 这次录制**不要**在 macOS 辅助功能设置里关闭透明度/动态效果——面板真实的
+  动效（监听状态的小药丸、变形成结果卡片、模式徽标翻转）正是卖点的一部分。
+- **每条正式录制前都清干净状态**：退出不想入镜的应用，关掉无关的浏览器标签
+  页，检查目标应用窗口里有没有任何私人内容（真实文件名、别人的名字、之前的
+  聊天记录），确认过再按下录制。见文末"要避免拍到的东西"。
 
-### Screen Studio settings (all four recordings)
+### Screen Studio 设置（四条录制都要）
 
-The owner is recording in **Screen Studio**. Three things about it that
-matter specifically for this app and are worth getting right before the
-first take, not discovered mid-edit:
+你用 **Screen Studio** 录制。有三件事跟这个应用特别相关，值得在第一条正
+式录制前就搞对，而不是剪辑时才发现：
 
-- **Turn off `Settings › Editing › Create initial zooms automatically`.**
-  Screen Studio's auto-zoom is driven by mouse clicks, and this product is
-  almost entirely keyboard and voice — holding ⌥ and speaking, tapping Tab to
-  switch modes. There's nothing for a click-driven auto-zoom to anchor to; left
-  on, it will invent zooms wherever the cursor happened to be sitting, which
-  is not where the actual action is. Every zoom in the edit gets placed by
-  hand afterward instead — see the per-act shot lists below.
-- **There is no manual "zoom now" shortcut to press during recording.**
-  It's an open, unshipped feature request on Screen Studio's own board — don't
-  plan around it. Record clean, at full frame, and add every zoom in the
-  editor afterward, using the shot lists below as the plan for where.
-- **Turn on key display** (Screen Studio shows the keys being pressed as an
-  on-screen overlay). Do this one deliberately, not as a default left alone —
-  it is the single highest-value setting for this product specifically.
-  OpenType's whole interaction is otherwise invisible: nothing on screen shows
-  that ⌥ is being held, or that Tab was the key that just changed the mode.
-  With key display on, the hero's entire idea — one hotkey, three modes,
-  switched with Tab — reads without narration. Without it, a viewer just sees
-  a pill appear and change for no visible reason.
-- **The cursor no longer carries meaning.** With auto-zoom off (nothing
-  click-driven to track) and key display on (the keyboard is doing the
-  explaining), a mouse cursor drifting around while you talk is pure
-  distraction — Screen Studio also smooths and enlarges the cursor, so any
-  drift reads as more deliberate than it is. Park it and leave it during every
-  hold-and-speak beat; it's fine, expected even, to move it with purpose for
-  a real click (opening Settings, opening the Agent tab, opening Finder).
-  Each act below says where to rest it.
+- **关掉 `Settings › Editing › Create initial zooms automatically`。** Screen
+  Studio 的自动缩放是靠鼠标点击驱动的，而这个产品几乎全靠键盘和语音——按住
+  ⌥ 说话，按 Tab 切模式。没有点击可以让自动缩放的镜头去锚定；开着的话，它会
+  在光标随便停留的地方臆造缩放，而那根本不是实际动作发生的地方。之后每一个
+  缩放都要手动加进剪辑里——见下面每一幕的分镜表。
+- **录制时没有手动"立即缩放"的快捷键。** 这是 Screen Studio 自己 issue 板上
+  一个开放的、还没做的功能请求——别指望它。干净地全画面录制，之后在编辑器里
+  按下面的分镜表逐一加缩放。
+- **打开按键显示**（Screen Studio 会把按下的键作为屏幕浮层显示出来）。这个
+  要主动打开，别让它保持默认关闭——对这个产品来说，这是单项价值最高的设置。
+  OpenType 的整个交互本来是看不见的：屏幕上什么都不会显示 ⌥ 正被按住，或者
+  Tab 刚刚切换了模式。开了按键显示，hero 视频"一个热键、三个模式、按 Tab
+  切换"这个核心想法不用解说就能看懂。不开的话，观众只会看到一个小药丸凭空出
+  现又变化，不知道为什么。
+- **光标不再承载任何含义。** 自动缩放关了（没有点击可追踪），按键显示开了
+  （键盘在做解释的工作），说话时光标到处漂就纯粹是干扰——Screen Studio 还会
+  让光标变得更平滑更大，任何漂移看起来都会比实际更"刻意"。每个按住说话的节
+  拍里都把光标停住不动；真正要点击的时候（打开 Settings、打开 Agent 标签
+  页、打开 Finder），移动它是合理的、预期之内的。下面每一幕都会说光标该停在
+  哪。
 
-Each demo below lists its own additional setup on top of this.
+每条演示下面还各自列了自己额外的准备工作。
 
 ---
 
-## Demo 1 — Main hero video (16:9, with sound, click-to-play)
+## Demo 1 — 主 hero 视频（16:9，带声音，点击播放）
 
-**Target duration: ~80–100 seconds, weighted roughly 10 / 15 / 50+.** One
-continuous, honest session, one hotkey, three modes, one gesture to move
-between them. The thing a stranger has to walk away understanding: the same
-held key transcribes, answers, and delegates — it isn't three separate tools
-wearing one icon. Three acts, deliberately unequal:
+**目标时长：约 80–100 秒**，权重大致是 10 / 15 / 50+。一次连续、真实的会
+话，一个热键，三个模式，一个手势在它们之间切换。陌生人看完必须记住的一件
+事：同一个按住的键既能转写，也能回答，也能派发任务——它不是三个套着同一个
+图标的独立工具。三幕刻意不对等：
 
 | | Act 1 — Transcribe | Act 2 — Ask | Act 3 — Agent |
 |---|---|---|---|
-| Weight | shortest, ~10s | middle, ~15s | **the climax — longest, ~45–55s edited, strongest ending** |
-| Job | feel almost instant | a question worth asking out loud | a real task, a real step log, a real visible result |
+| 权重 | 最短，约 10 秒 | 中间，约 15 秒 | **高潮——最长，剪辑后约 45–55 秒，收尾最有力** |
+| 任务 | 感觉几乎瞬间完成 | 一个值得开口问的问题 | 一个真实任务、一份真实的步骤日志、一个真实可见的结果 |
 
-Connected by two **mode-switch beats** — the connective tissue, not filler.
-Between every act, the viewer has to *see* the mode change: hold the hotkey,
-press Tab, watch the pill's badge flip. That gesture is the single idea this
-video exists to teach, so it gets real screen time on both occurrences, not
-an implied jump cut.
+由两个**模式切换节拍**连接——这是连接组织，不是填充。每一幕之间，观众必须
+*亲眼看到*模式切换：按住热键，按 Tab，看小药丸的徽标翻转。这个手势是整段
+视频存在的唯一理由，所以两次出现都要给足真实的镜头时间，不能是隐含的跳切。
 
-It's fine to cut between acts in editing — each beat itself has to be a
-real, unedited interaction (no sped-up typing, no faked text, no faked step
-log).
+剪辑时在幕与幕之间跳切是可以的——但每个节拍本身必须是一次真实、未经加工的
+交互（不加速打字、不伪造文字、不伪造步骤日志）。
 
-### Two decisions, made explicitly rather than papered over
+### 两个明确做出、而不是被悄悄糊弄过去的决定
 
-**1. No correction beat in Act 1, not even a trimmed one.** The brief allows
-keeping one *if* it's genuinely cheap. I costed the cheapest possible version
-— sentence, release, select the misheard word, hold-and-speak the correction,
-release, word updates, no waiting for the "Remembered" note — and it still
-runs roughly 7–10 seconds of content that can't be shortened further (a real
-sentence, a real selection, a real second recording, a real model round-trip
-for the correction). That alone is close to Act 1's entire budget, and it
-would drag in the same setup burden Demo 2 already carries (deleting the
-pre-existing `Vercel ← Versale` dictionary row so the mishearing can
-reproduce). Act 1 stays pure: hold, speak, release, land. The correction
-story is Demo 2's job, told at its own pace, not squeezed into the act that's
-supposed to feel instant.
+**1. Act 1 里不放纠错节拍，哪怕是精简版也不放。** 需求文档允许保留一个前提
+是它足够便宜。我核算过最便宜的版本——一句话、松开、选中听错的词、按住说出
+纠正、松开、词更新、不等"Remembered"提示出现——算下来仍然要占用大约 7–10
+秒，而且没法再压缩了（真实的一句话、真实的选中、真实的第二次录音、真实的一
+次模型往返来处理纠正）。光这些就快占满 Act 1 的全部预算了，而且会拖入
+Demo 2 已经背负的同一种准备负担（删掉预先存在的 `Vercel ← Versale` 词典条
+目，好让听错重现）。Act 1 保持纯粹：按住、说话、松开、落地。纠错的故事是
+Demo 2 的活，按它自己的节奏讲，不硬塞进本该感觉瞬间完成的这一幕。
 
-**2. The ending is Agent's completion — no dictation callback.** With the
-correction loop out of the hero entirely, there's no "prove the fix stuck"
-beat left to close on, and that's fine: Agent's finish (the notification, the
-real result, the Finder cutaway in Act 3 below) is a stronger ending on its
-own than a callback to Act 1 would have been. The video ends where its
-weight already is.
+**2. 结尾是 Agent 完成任务——没有回访 dictation 的桥段。** 纠错循环整体挪
+出 hero 视频之后，就没有"证明修复真的生效了"这个收尾节拍可以回访了，这没
+关系：Agent 的完成（Act 3 里的系统通知、真实结果、切到 Finder 的镜头）本身
+就比回访 Act 1 更有力的结尾。视频结束在它权重本来就在的地方。
 
-### Setup specific to this demo
+### 这条演示特有的准备工作
 
-1. **Dictation method: Direct** (`Settings → Dictation output → On release →
-   Direct`) — no Review panel needed; this hero doesn't do the correction
-   loop (see decision 1 above).
-2. **Pick the app you'll dictate into** for Act 1 — a blank Notes document or
-   empty Mail compose window, plain text field, nothing else in frame.
-   Position this window in a consistent, known spot (e.g. left-of-center) so
-   the editor can find it without guessing.
-3. **Position the main window** (for Act 3's step log) in a consistent spot
-   before recording, e.g. centered or center-right — its position isn't fixed
-   by the app, so pick one now rather than letting it land wherever it last
-   was.
-4. **Pick the Agent task in advance and rehearse it once, off camera**, so you
-   know roughly how long it takes and what the step log actually shows before
-   the real take (see Act 3's task and its note on verifying this live).
-5. Turn on Do Not Disturb (see "What to avoid capturing").
+1. **听写方式：Direct**（`Settings → Dictation output → On release →
+   Direct`）——不需要 Review 面板；这条 hero 视频不做纠错循环（见上面的决
+   定 1）。
+2. **为 Act 1 挑好要听写进去的应用**——一份空白的 Notes 文档或空的 Mail 撰
+   写窗口，纯文本输入框，画面里没有别的东西。把这个窗口放在一个固定、已知
+   的位置（比如偏左居中），这样剪辑时不用猜就能找到它。
+3. **把主窗口摆好位置**（供 Act 3 的步骤日志用），录制前定下一个固定位
+   置，比如居中或偏右居中——它的位置应用不会帮你固定，现在就选一个，别让
+   它停在上次随便留下的地方。
+4. **提前想好 Agent 任务，并在镜头外排练一次**，这样你大致知道它要花多
+   久、步骤日志实际会显示什么，再进行正式录制（见 Act 3 的任务和它关于现
+   场验证的说明）。
+5. 打开勿扰模式（见"要避免拍到的东西"）。
 
-### Act 1 — Transcribe: fast, small, first (~0:00–0:10)
+### Act 1 — Transcribe：快、小、打头阵（约 0:00–0:10）
 
-**On screen:** cursor already placed in the blank Notes/Mail field. Hold the
-hotkey — the listening pill appears bottom-center with live captions tracking
-your voice. Release.
+**画面：** 光标已经停在空白的 Notes/Mail 输入框里。按住热键——监听小药丸
+出现在屏幕底部居中，带着跟随你声音的实时字幕。松开。
 
-**Say:**
+**说：**
 > "Remind the team the standup moved to 10 AM."
+（中文含义：提醒团队站会改到早上 10 点了。）
 
-**What happens:** the sentence writes straight into the field the instant you
-release — no panel, no wait. This act exists to be over almost as soon as it
-starts: the "plain dictation, nothing fancy" baseline the other two modes get
-compared against.
+**发生了什么：** 一松开，这句话就直接写进输入框——没有面板，没有等待。这
+一幕的存在意义就是几乎一开始就结束：给另外两个模式做对比的那条"纯听写，没
+有花活"的基线。
 
-**Must be visible:** the listening pill with live captions during the hold;
-the text landing in the field immediately on release.
+**必须拍到：** 按住期间带实时字幕的监听小药丸；松开的瞬间文字落进输入框。
 
-**Cursor:** wherever it lands after you click into the field to place the
-caret — then leave it alone. Nothing else in this act needs a click.
+**光标：** 你点进输入框放置光标的位置，之后别再动它。这一幕不需要别的点
+击。
 
-**Zoom shot list (one moment, editor adds it later):** the instant the text
-lands in the field. Frame **just the text field**, not the pill (which is
-gone by then) and not the wider window chrome. Hold ~1–2s — long enough to
-read the sentence, short enough that "fast" still reads as fast.
+**缩放分镜表（一个瞬间，剪辑时再加）：** 文字落进输入框的那一刻。画面只框
+住**文本框本身**，不要框小药丸（那时它已经消失了），也不要框更大范围的窗
+口边框。停留约 1–2 秒——够读完这句话，但别太久，"快"这个感觉才立得住。
 
-### Switch: Transcribe → Ask (~0:10–0:14)
+### 切换：Transcribe → Ask（约 0:10–0:14）
 
-**On screen:** hold the hotkey down again, but don't speak yet. While
-holding, the pill reappears and — because nothing is transcribed yet — shows
-a **"Tab switches to Ask Agent"** row alongside the mode badge. Tap **Tab**
-once. The mode badge on the pill flips from **Transcribe** to **Ask**
-instantly, live, while you're still holding. Release without speaking (under
-the ~0.3s long-press threshold) so nothing is recorded — a small toast reads
-**"Mode changed"** with **"Ask"** underneath it, and disappears after about a
-second.
+**画面：** 再次按住热键，但先别说话。按住的同时，小药丸重新出现，而且——
+因为还没转写任何内容——会显示一行 **"Tab switches to Ask Agent"**，和模式
+徽标并排。按一下 **Tab**。小药丸上的模式徽标立刻从 **Transcribe** 翻转成
+**Ask**，实时发生，此时你还按着键。不说话直接松开（在约 0.3 秒长按阈值之
+内），这样不会触发录音——一个小提示条会显示 **"Mode changed"**，下面写着
+**"Ask"**，大约一秒后消失。
 
-**Must be visible:** the mode badge changing from Transcribe to Ask on the
-pill itself, live — this is one of the two most important frames in the whole
-video, because it's the only place a viewer sees "one key, one gesture, three
-modes" actually demonstrated rather than claimed. Don't cut past it.
+**必须拍到：** 徽标从 Transcribe 实时变成 Ask——这是整段视频里两个最重要
+的画面之一，因为这是唯一一个观众能亲眼看到"一个键、一个手势、三个模式"被
+真正演示出来、而不是被口头声称的地方。别剪过去。
 
-**Cursor:** parked well away from bottom-center before this beat starts (e.g.
-top-left corner), so nothing stray sits in the frame a zoom will crop to.
+**光标：** 这个节拍开始前就把光标停在远离屏幕底部居中的位置（比如左上
+角），这样缩放时画面里不会有多余的东西。
 
-**Zoom shot list:** the badge itself, mid-flip. Frame **tight on the pill
-only** — this is a small UI element and the label change is the entire
-content of the shot. Hold through the flip plus the "Mode changed / Ask"
-toast, ~1.5–2s.
+**缩放分镜表：** 徽标本身，翻转的过程中。画面**只紧框住小药丸**——这是个
+很小的界面元素，标签变化就是这个镜头的全部内容。从翻转到 "Mode changed /
+Ask" 提示条都要拍到，约 1.5–2 秒。
 
-### Act 2 — Ask: the middle beat (~0:14–0:29)
+### Act 2 — Ask：中段节拍（约 0:14–0:29）
 
-**On screen:** hold the hotkey, speak, release.
+**画面：** 按住热键，说话，松开。
 
-**Say:**
+**说：**
 > "What's the current USD to Japanese yen exchange rate?"
+（中文含义：现在美元兑日元的汇率是多少？）
 
-(Any genuinely time-sensitive question works — a live number makes it obvious
-this isn't reciting memorized text. Avoid anything that could return personal
-or sensitive results.)
+（任何真正具有时效性的问题都可以——一个实时数字能明显说明这不是背出来的固
+定文本。避免任何可能返回私人或敏感结果的问题。）
 
-**What happens:** the pill morphs into a result card. Briefly you'll see
-**"Searching and answering…"** before the answer replaces it — that status
-line is real screen text, not narration, and is worth letting play out rather
-than cutting past. The answer renders as Markdown and is copied to the
-clipboard; it is **not** inserted into any app, by design.
+**发生了什么：** 小药丸变形成一张结果卡片。你会先短暂看到 **"Searching
+and answering…"**，然后答案才替换上去——那行状态文字是真实的屏幕文字，不
+是解说词，值得让它完整播完而不是剪过去。答案以 Markdown 渲染，并被复制到
+剪贴板；它**不会**被插入到任何应用里，这是设计如此。
 
-**Must be visible:** the pill-to-card morph; the "Searching and answering…"
-status; the final answer card.
+**必须拍到：** 小药丸变形成卡片；"Searching and answering…" 状态；最终的
+答案卡片。
 
-**Cursor:** stays parked from the switch beat — nothing to click in this act.
+**光标：** 保持切换节拍时的停留位置——这一幕没有需要点击的东西。
 
-**Zoom shot list:** the swap from "Searching and answering…" to the final
-answer text. Frame **the card, bottom-center, only**. Hold through the swap
-and a beat into the answer — long enough to read its opening line.
+**缩放分镜表：** 从 "Searching and answering…" 切到最终答案文字的那一
+下。画面**只框住底部居中的卡片**。从切换到答案开头一小段都要拍到，长到能
+读完第一行。
 
-### Switch: Ask → Agent (~0:29–0:33)
+### 切换：Ask → Agent（约 0:29–0:33）
 
-Same gesture and framing as the first switch: hold, tap Tab (badge flips
-Ask → Agent), release without speaking. "Mode changed" / "Agent" toast.
+跟第一次切换一样的手势和取景：按住，按 Tab（徽标从 Ask 翻转到 Agent），不
+说话直接松开。"Mode changed" / "Agent" 提示条。
 
-**Must be visible:** the badge flipping to Agent. This is the second of the
-two most-important frames — by now a viewer who caught the first switch
-clearly will read this one at a glance, which is the point of showing it
-twice rather than once.
+**必须拍到：** 徽标翻转到 Agent。这是两个最重要画面里的第二个——到这里，
+看过第一次切换的观众一眼就能看懂这一次，这正是要展示两次而不是一次的原
+因。
 
-**Cursor:** same as the first switch — parked away from bottom-center.
+**光标：** 跟第一次切换一样——停在远离屏幕底部居中的位置。
 
-**Zoom shot list:** same framing as the first switch — tight on the pill,
-through the flip and the toast, ~1.5–2s.
+**缩放分镜表：** 跟第一次切换一样的取景——紧框住小药丸，从翻转到提示条都
+拍到，约 1.5–2 秒。
 
-### Act 3 — Agent: the climax (~0:33–1:25+, edited down)
+### Act 3 — Agent：高潮（约 0:33–1:25+，剪辑后）
 
-**On screen:** hold the hotkey, speak, release.
+**画面：** 按住热键，说话，松开。
 
-**Say:**
+**说：**
 > "Look up the latest stable version of Next.js and save it to a text file on my desktop."
+（中文含义：查一下 Next.js 最新的稳定版本，保存到桌面的一个文本文件里。）
 
-**What happens:** the heard task shows on screen for about 1.5 seconds with a
-countdown and "Esc to cancel" — let it run out. The panel reads **"Dispatched
-to Agent"** and returns to idle almost immediately — this is genuinely
-non-blocking, so it's honest to show a beat of you doing nothing else rather
-than staging busywork. In the background the Agent Runtime really does call
-its web-search/fetch tools and then writes a file — open the Agent tab's
-"View steps" disclosure (live, or captured in a second pass over the same
-run) to show the actual tool calls and their output; this is the detail that
-keeps the act from reading as fake. When it finishes: a system notification
-reads **"Agent finished the task,"** the result is on the clipboard as a
-draft, and — the strongest single shot in the video — **cut to Finder
-showing the new file sitting on the Desktop.** A file that exists because you
-asked for it, out loud, less than a minute ago, is a stronger payoff than any
-number in a chat panel, and it's the shot this whole video has been building
-weight toward.
+**发生了什么：** 听到的任务会在屏幕上显示大约 1.5 秒，带一个倒计时和 "Esc
+to cancel"——让它自然倒完。面板显示 **"Dispatched to Agent"**，几乎立刻回
+到空闲状态——这确实是非阻塞的，所以老老实实拍一段你什么都不做、而不是硬凑
+点动作，才是诚实的做法。与此同时后台里 Agent Runtime 真的在调用它的网页搜
+索/抓取工具，然后写入一个文件——打开 Agent 标签页的 "View steps" 展开项
+（现场拍，或者对同一次运行二次采集），展示真实的工具调用和它们的输出；正
+是这个细节让这一幕不显得是假的。任务完成时：系统通知显示 **"Agent
+finished the task,"**，结果作为草稿留在剪贴板上——而**这段视频里最有力的
+一个镜头**——**切到 Finder，展示桌面上新出现的文件。** 一个因为你开口说了
+一句话、不到一分钟前就存在的文件，比聊天面板里的任何数字都是更有力的回
+报，这也是整段视频一直在为之蓄力的镜头。
 
-Because the real run takes real time end to end, it's fine to **jump-cut**
-from dispatch → step log → notification → the Finder cutaway — just don't
-fabricate the step log or the file; let the real run produce both and cut the
-dead air, not the content.
+因为真实运行从头到尾要花真实的时间，从派发 → 步骤日志 → 通知 → Finder 镜
+头之间**跳切**是可以的——只是不能伪造步骤日志或文件；让真实运行产出两者，
+剪掉的是空档，不是内容。
 
-**Must be visible:** the 1.5s heard-transcript-plus-countdown; "Dispatched to
-Agent"; at least one real tool call in the step log; the completion
-notification; the actual file on the Desktop.
+**必须拍到：** 1.5 秒的听到任务转写加倒计时；"Dispatched to Agent"；步骤
+日志里至少一次真实的工具调用；完成通知；桌面上真实存在的文件。
 
-**Cursor:** parked and still through the hold-and-speak and the 1.5s
-countdown (nothing to click yet). Once "Dispatched to Agent" shows, it's fine
-— expected — to move with purpose: click into the Agent tab to open "View
-steps," and later click over to Finder. Those are real, meaningful clicks,
-not drift.
+**光标：** 在按住说话和 1.5 秒倒计时期间保持停住不动（这时候还没有可点的
+东西）。"Dispatched to Agent" 一出现，就可以——而且应该——带着目的移动
+了：点进 Agent 标签页打开 "View steps"，之后再点到 Finder。这些都是真实、
+有意义的点击，不是漂移。
 
-**Zoom shot list (this act has two, being both longest and most complex —
-one "proves it's real," the other is the payoff and doesn't need a zoom at
-all):**
-- The primary zoom: a real command/tool call and its output in the step log.
-  Frame **just the step log's content area** inside the Agent tab, not the
-  whole main window. This is the moment that keeps the act from reading as a
-  magic trick, so give it a real hold — ~2–3s, long enough to actually read
-  the command.
-- The Finder reveal is **a cut, not a zoom** — the point is a plain,
-  undisguised, full view of a real file that exists. Don't tuck it into a
-  tight crop; let it read as exactly what it is.
+**缩放分镜表（这一幕有两个，因为它既最长又最复杂——一个用来"证明是真
+的"，另一个是回报镜头，完全不需要缩放）：**
+- 主要缩放：步骤日志里一次真实的命令/工具调用和它的输出。画面**只框住
+  Agent 标签页里步骤日志的内容区域**，不要整个主窗口。这是让这一幕不显得
+  像变戏法的关键时刻，所以要给足真实的停留时间——约 2–3 秒，长到真的能读
+  完那条命令。
+- Finder 揭晓是**一次切换，不是缩放**——重点是干净、不加掩饰地完整展示一
+  个真实存在的文件。别把它塞进一个紧凑的画框里；让它就以它本来的样子出
+  现。
 
-**Verify before the real take:** rehearse this task once off camera. Confirm
-(a) it doesn't trigger the destructive-command approval card — it shouldn't,
-since nothing here matches a named delete/overwrite/pipe-to-interpreter
-pattern, but Agent's exact tool choice for "save it to a text file" isn't
-something the code guarantees, only the approval gate's rules are — and (b)
-it finishes in a reasonable window so the edited cut doesn't need to hide an
-awkwardly long wait. If it doesn't behave predictably, fall back to a
-simpler, guaranteed-single-tool-call task — **"Check how much free disk space
-I have left and tell me in gigabytes"** — which is a `df`-style call with no
-file-write step and a spoken/text result instead of a Finder cutaway. It's a
-weaker payoff than a file appearing, but it's a sure thing; use it rather
-than force the stronger version if rehearsal doesn't cooperate. (If you fall
-back to this task, the step-log zoom above still applies; there's just no
-Finder cut afterward — the notification and the result on screen become the
-closing shot instead.)
+**正式录制前要验证：** 先在镜头外把这个任务排练一遍。确认 (a) 它不会触发
+破坏性命令的审批卡片——理论上不应该，因为这里没有任何操作命中命名的删除/
+覆盖/管道到解释器的模式，但对于"保存到一个文本文件"，Agent 具体会选哪个
+工具，代码本身并不保证，只有审批门的规则是确定的——以及 (b) 它能在合理时
+间内完成，这样剪辑成片时不用藏一段尴尬的长等待。如果它表现得不稳定，退回
+一个更简单、能保证只调用一次工具的任务——**"Check how much free disk
+space I have left and tell me in gigabytes"**（中文含义：查一下我还剩多少
+可用磁盘空间，用 GB 告诉我）——这是一次类似 `df` 的调用，没有写文件的步
+骤，回报是屏幕上的口头/文字结果而不是 Finder 镜头。它的回报没有文件出现
+那么强，但更保险；如果排练效果不理想，就用它，别硬上更强的版本。（如果退
+回这个任务，上面的步骤日志缩放依然适用；只是之后没有 Finder 切换——通知
+和屏幕上的结果就是收尾镜头。）
 
 ---
 
-## Demo 2 — Transcribe clip: the correction loop (silent, looping)
+## Demo 2 — Transcribe 短片：纠错循环（静音，循环播放）
 
-**One point, no narration:** it heard the word wrong, you fixed it by voice,
-and it will not get it wrong again.
+**一个论点，不需要旁白：** 它听错了一个词，你用语音纠正了它，它以后不会
+再错。
 
-### A duration call I need to flag
+### 一个需要提出来的时长问题
 
-The brief for this clip asked for "a handful of seconds," matching the other
-two loops. **The full correction loop does not fit in that.** Walking through
-it end to end — release, delivery, select the word, hold-and-speak the
-correction, the model round-trip, the word updating, the "Remembered" note
-appearing and being legible — is realistically **12–18 seconds** even with
-zero dead air, mostly because of two things nothing can compress without
-cutting content: the correction is a real API call to whatever LLM is
-configured (not instant), and the "Remembered: X → Y" note needs to sit on
-screen long enough for a silent viewer to actually read it, since it's the
-entire payoff of the clip.
+这条短片的需求原本要求"几秒钟"，跟另外两条循环短片一致。**完整的纠错循环
+塞不进那么短的时间。** 从头到尾走一遍——松开、投递、选中词、按住说出纠
+正、模型往返、词更新、"Remembered" 提示出现并且清晰可读——就算完全没有空
+档，现实中也要**12–18 秒**，主要是两件事没法再压缩、压缩就会丢内容：纠正
+是一次真实的 API 调用，调用的是当前配置的任何 LLM（不是瞬间完成的），而
+且 "Remembered: X → Y" 提示需要在屏幕上停留足够久，让一个没有旁白的观众真
+的读完它，因为这正是这条短片的全部回报所在。
 
-**What I'm proposing instead of cramming it in:** make this one clip longer
-than the other two — target **~15 seconds** rather than ~5–8s — and only
-compress the one genuinely dead beat (the correction's processing wait, which
-has no visible motion happening) with a hard cut rather than a visible
-speed-ramp, the same way Demo 4's Agent clip is already allowed to jump-cut
-its own dead air. Everything the viewer actually needs to read — the
-mishearing, the selection, the word updating, the "Remembered" note — stays
-at real, watchable speed. If a uniform ~5–8s length across all three loops
-turns out to matter more on the page than this one being fully honest, the
-simpler fallback is dropping to a beat that shows the *mechanism* without the
-full payoff: mishearing → select → hold-and-speak → word updates, cutting out
-right as it updates, without waiting for or showing the "Remembered" note.
-That's a real, complete, shorter loop — it just doesn't prove the "learns you"
-claim on its own the way the full version does. My recommendation is the
-~15s version; the shorter fallback is there if timing on the page forces it.
+**我的建议，而不是硬塞进去：** 让这一条短片比另外两条更长——目标定在**约
+15 秒**，而不是约 5–8 秒——只压缩真正没有任何画面动作的那一个空档（纠正
+的处理等待），用硬切而不是可见的变速处理，跟 Demo 4 的 Agent 短片被允许对
+自己的空档做跳切是同一个道理。观众真正需要看到的所有东西——听错、选中、词
+更新、"Remembered" 提示——都保持真实、可看清的速度。如果最终在页面上三条
+循环统一在约 5–8 秒这件事比这一条的诚实更重要，退一步的方案是只展示*机
+制*而不展示完整回报的那种节拍：听错 → 选中 → 按住说出纠正 → 词更新，词一
+更新就切掉，不等、不展示 "Remembered" 提示。那也是一个真实、完整、更短的
+循环——只是它没法像完整版那样自己证明"会学习你"这个说法。我的建议是约 15
+秒的版本；更短的退路留着，万一页面时长逼你这么做。
 
-### Setup
+### 准备工作
 
-- Mode: Transcribe. **Dictation method: Direct** (`Settings → Dictation
-  output → On release → Direct`) — this clip specifically needs the
-  post-delivery in-place correction, which only exists on the Direct/Tidy
-  path (Review is a different flow with its own hint mechanism inside its own
-  panel, and adds a whole extra floating window and an explicit ⌘Return
-  commit step this clip doesn't have time for).
-- **Reset the dictionary entry this clip teaches, so the mishearing can
-  happen on camera.** As of this writing, `Settings → Memory → Entity
-  dictionary` already has a real entry `Vercel ← Versale` (confidence 0.8,
-  origin "Confirmed by you") from an earlier correction on this machine.
-  Because the dictionary's alias rewrite applies to every transcription,
-  leaving that row in place means saying "Vercel" will likely transcribe
-  correctly immediately, with nothing to fix on camera. Delete that row
-  (trash icon on the entry) before recording this clip.
-- **Rehearse off camera first.** Say the target sentence (below) once or
-  twice and confirm OpenType still mishears "Vercel." ASR isn't perfectly
-  deterministic — if it transcribes correctly today, try again, or pick a
-  different real proper noun you know this Whisper model mishears and adjust
-  the spoken lines. Don't fake a mishearing that didn't happen.
-- Frontmost app: the same kind of plain text field as the other clips — Notes
-  or Mail compose, cursor placed, nothing else in frame.
+- 模式：Transcribe。**听写方式：Direct**（`Settings → Dictation output →
+  On release → Direct`）——这条短片专门需要投递后的原位纠正，这只存在于
+  Direct/Tidy 路径上（Review 是另一条流程，有自己的提示机制、在自己的浮动
+  面板里，还多一整个浮动窗口和一个明确的 ⌘Return 提交步骤，这条短片没有时
+  间容纳）。
+- **重置这条短片要教的词典条目，让听错能在镜头前发生。** 写这份文档时，
+  `Settings → Memory → Entity dictionary` 里已经有一条真实条目 `Vercel ←
+  Versale`（置信度 0.8，来源 "Confirmed by you"），是这台机器之前一次纠正
+  留下的。因为词典的别名替换会应用到每一次转写，留着这一条，说 "Vercel"
+  大概率会直接转写正确，镜头里就没有可修的东西了。录这条短片之前，先删掉
+  这一条（条目上的垃圾桶图标）。
+- **先在镜头外排练。** 把下面的目标句子说一到两遍，确认 OpenType 依然会
+  把 "Vercel" 听错。ASR 不是完全确定性的——如果今天转写对了，就再试一次，
+  或者换一个你知道这个 Whisper 模型会听错的真实专有名词，相应调整台词。不
+  要伪造一个没有真实发生的听错。
+- 前台应用：跟其他短片一样的纯文本输入框——Notes 或 Mail 撰写窗口，光标放
+  好，画面里没有别的东西。
 
-### Beat (single loop, ~15s target — see the duration note above)
+### 节拍（单次循环，目标约 15 秒——见上面的时长说明）
 
-**On screen, in order:**
-1. Cursor blinking in the empty field → hold the hotkey → listening pill with
-   live captions → release.
-2. Text lands immediately (Direct mode) — the misheard word is visibly wrong
-   in the delivered text (e.g. "Versale" where you said "Vercel").
-3. Double-click the misheard word to select it.
-4. Hold the hotkey again — this now means "say a correction for the selected
-   word," not "start a new dictation" — speak, release.
-5. *(hard cut past the processing wait — no visible motion happens here, see
-   the duration note)*
-6. The word updates in place, in the real app, to the correct spelling.
-   Underneath the delivery toast, a line reads **"Remembered: Versale →
-   Vercel"** (substitute whatever the actual mishearing was) — hold on this
-   for at least ~1.5–2s so a silent viewer can actually read it before the
-   loop restarts.
+**画面，按顺序：**
+1. 光标在空白输入框里闪烁 → 按住热键 → 带实时字幕的监听小药丸 → 松开。
+2. 文字立刻落地（Direct 模式）——投递出来的文字里，听错的词明显是错的（比
+   如你说了 "Vercel"，结果是 "Versale"）。
+3. 双击听错的词，选中它。
+4. 再次按住热键——这时候的含义变成"为选中的词说出纠正"，而不是"开始新的
+   一次听写"——说话，松开。
+5. *（对处理等待做硬切——这段没有任何画面动作，见上面的时长说明）*
+6. 词在原地更新成正确拼写，就在真实的应用里。投递提示条下面会多一行
+   **"Remembered: Versale → Vercel"**（换成你实际听错的那个词）——这一帧
+   至少停留 1.5–2 秒，让一个没有旁白的观众能真的读完它，再开始循环。
 
-**Say (in order):**
+**说（按顺序）：**
 > "The staging deploy on Vercel finished."
+（中文含义：Vercel 上的预发布部署完成了。）
 
-then, after selecting the misheard word:
+然后，在选中听错的词之后：
 
 > "That's wrong, it should say Vercel."
+（中文含义：这个不对，应该是 Vercel。）
 
-**Why this exact second line:** the entity-dictionary write only fires when
-the sidecar's correction gate judges the replacement to be a short, term-like
-fix — not a longer rewritten phrase (`sidecar/src/transcribe/learnCorrection.ts`:
-the replacement must be short, and must not simply contain the selected text
-as a substring). A short, specific correction naming just the one word is
-what reliably produces the "Remembered" note; a longer or vaguer instruction
-risks the correction applying without teaching the dictionary anything, which
-would silently break this clip's whole point.
+**为什么必须是这一句：** 词典写入只在 sidecar 的纠正判定门认为这次替换是
+一个短小、像术语的修正时才会触发——而不是一段更长的重写句
+（`sidecar/src/transcribe/learnCorrection.ts`：替换必须够短，而且不能只是
+把被选中的文本原样包含在内）。一句只点名一个词的短小、具体的纠正，才能稳
+定触发 "Remembered" 提示；更长或更含糊的指令有可能纠正生效了、但没有教会
+词典任何东西，那会悄悄破坏这条短片的整个意义。
 
-**Must be visible:** the mishearing in the delivered text (this is the setup
-— without seeing something wrong, "fixed" means nothing); the word visibly
-changing in place, in the real app; the "Remembered: … → …" line, held long
-enough to read.
+**必须拍到：** 投递出来的文字里那处听错（这是铺垫——不先看到错的，"修好
+了"就没有意义）；词在真实应用里当场变化；"Remembered: … → …" 那一行，停
+留足够久能读完。
 
-**Cursor and zoom:** park the cursor away from the field before the hold
-(nothing is clicked during the beat) and leave it still through the whole
-sequence — this clip is entirely keyboard/voice like the rest. If a zoom gets
-added in the editor, the one moment worth it is the word updating in place
-after the correction (step 6) — frame just the text field, held long enough
-to read the "Remembered" line underneath.
+**光标和缩放：** 按住之前把光标停在远离输入框的地方（这个节拍里没有点
+击），整段过程都别动它——这条短片跟其他两条一样完全靠键盘/语音。如果剪辑
+里加缩放，唯一值得加的时刻是纠正之后词原地更新（步骤 6）——画面框住文本
+框，停留足够久，能读完下面的 "Remembered" 那一行。
 
-**On "已记住" / "Remembered" being screen-verified vs. code-verified:** the
-mechanism itself — that a qualifying correction gets written to the entity
-dictionary — is something the owner has already confirmed by hand works.
-What I verified from the code, not by watching it happen, is *where and how
-long the acknowledgement is visible on screen*: for this Direct-mode in-place
-correction path specifically, the note is attached to the same delivery toast
-that re-arms an 8-second correction window after the fix lands
-(`CorrectionWindow.windowSeconds`, re-armed rather than restarted — see
-`AppModel.swift`'s in-place-correction handler), so it has up to **8 seconds**
-on screen before it would time out on its own — comfortably longer than the
-~1.5–2s hold recommended above. It renders as a line under the "Written to
-[App]" toast, not as a separate popup. I did not have an on-screen recording
-to confirm the exact rendered position/animation, only the state-machine
-timing and placement from the source — worth a quick rehearsal glance before
-the real take to confirm it reads the way this script assumes.
+**关于"已记住" / "Remembered" 提示是屏幕验证还是代码验证：** 机制本
+身——一次符合条件的纠正会被写入实体词典——你已经亲手确认过是有效的。
+我从代码里验证的、而不是看录像验证的，是*这个确认信息在屏幕上出现在哪
+里、停留多久*：对于这条短片用的 Direct 模式原位纠正路径来说，这个提示挂
+在同一个投递提示条上，而这个提示条在修复落地后会重新武装一个 8 秒的纠正
+窗口（`CorrectionWindow.windowSeconds`，是重新武装而不是重新开始——见
+`AppModel.swift` 里原位纠正的处理逻辑），所以它在自然超时前最多有 **8
+秒**留在屏幕上——比上面建议的约 1.5–2 秒停留时间要宽裕得多。它渲染成
+"Written to [App]" 提示条下面的一行文字，不是单独的弹窗。我没有现场录屏来
+确认渲染出来的确切位置/动画，只有源码里的状态机时序和位置——正式录制前值
+得先排练一遍亲眼看一下，确认它读起来跟这份脚本假设的一样。
 
 ---
 
-## Demo 3 — Ask clip (silent, looping, ~5–8s)
+## Demo 3 — Ask 短片（静音，循环播放，约 5–8 秒）
 
-**One point, no narration:** speak a question that needs current information,
-and get a real answer in the overlay — not a canned response.
+**一个论点，不需要旁白：** 说一个需要实时信息的问题，在浮层里得到一个真
+实的答案——不是套话式的固定回复。
 
-### Setup
+### 准备工作
 
-- Mode: Ask (set via the menu bar popover beforehand — no need to show the
-  mode switch in this clip; that's the hero's job).
-- Desktop otherwise clean; the overlay appears bottom-center over whatever's
-  behind it, so pick a plain, uncluttered background (empty desktop or a
-  neutral app window).
-- Use a **different question from the hero video's** so the two don't feel
-  like reruns of each other to someone who watches both.
+- 模式：Ask（提前通过菜单栏弹出面板设置好——这条短片不需要展示模式切换，
+  那是 hero 视频的活）。
+- 桌面保持干净；浮层会出现在屏幕底部居中、盖在背后的任何东西上面，所以选
+  一个干净、不杂乱的背景（空桌面或一个中性的应用窗口）。
+- 用一个**跟 hero 视频不同的问题**，这样看过两条的人不会觉得是重复。
 
-### Beat (single continuous loop)
+### 节拍（单次连续循环）
 
-**On screen:** hold the hotkey → listening pill with live captions → release
-→ the pill morphs into the result card, passing through the visible
-**"Searching and answering…"** status line → the answer renders.
+**画面：** 按住热键 → 带实时字幕的监听小药丸 → 松开 → 小药丸变形成结果卡
+片，中途会经过可见的 **"Searching and answering…"** 状态 → 答案渲染出
+来。
 
-**Say:**
+**说：**
 > "What's the latest stable version of Next.js?"
+（中文含义：Next.js 最新的稳定版本是多少？）
 
-(Or another concrete, verifiable, evergreen tech fact that changes over time
-— the point is a viewer who reads the on-screen status and the specific
-answer can tell this isn't a static, memorized response.)
+（或者换成另一个具体的、可核实的、会随时间变化的技术冷知识——重点是让观众
+看着屏幕上的状态文字和具体的答案，就能判断这不是一个写死的固定回复。）
 
-**Must be visible:** the "Searching and answering…" line (this is the only
-on-screen signal that a web lookup happened — there's no separate "used the
-web" badge in the UI, so this status text is the whole visual argument and
-has to be legible and held long enough to read, not blinked past); the final
-answer card with a specific, current fact in it.
+**必须拍到：** "Searching and answering…" 那一行（这是唯一在屏幕上表明发
+生了一次网页查询的信号——界面上没有单独的"用了网页"徽标，所以这行状态文
+字就是全部的视觉论据，必须清晰可读、停留足够久，不能一晃而过）；最终答案
+卡片里有一个具体的、当下的事实。
 
-**Cursor and zoom:** cursor parked and still for the whole clip — nothing to
-click. If zoomed, frame the card at the "Searching and answering…" → answer
-swap, same as the hero's Act 2.
+**光标和缩放：** 整条短片里光标停住不动——没有需要点击的东西。如果要加缩
+放，就框住卡片，取从 "Searching and answering…" 切到答案的那一下，跟
+hero 视频 Act 2 一样的镜头。
 
 ---
 
-## Demo 4 — Agent clip (silent, looping, ~6–10s, time-compressed)
+## Demo 4 — Agent 短片（静音，循环播放，约 6–10 秒，时间压缩）
 
-**One point, no narration:** a real task with real shell access, and a
-result you can see land — not a magic trick, not a fake spinner.
+**一个论点，不需要旁白：** 一个真实的任务，真实的 shell 访问权限，一个能
+看到落地的结果——不是变戏法，不是假的加载动画。
 
-### Setup
+### 准备工作
 
-- Mode: Agent (set via the popover beforehand).
-- Pick a task that (a) genuinely calls a tool, (b) does **not** trigger the
-  destructive-command approval card (nothing that deletes, overwrites, or
-  pipes into an interpreter — an approval card mid-loop would need narration
-  to explain, which this clip doesn't have), and (c) finishes quickly. "How
-  many files are in my Downloads folder?" or the disk-space check both work
-  and are simpler/faster than the hero's file-writing task — this clip
-  doesn't need the Finder cutaway, just a real tool call on screen.
+- 模式：Agent（提前通过弹出面板设置好）。
+- 挑一个任务，要求 (a) 确实会调用一个工具，(b) **不会**触发破坏性命令的审
+  批卡片（不删除、不覆盖、不管道到解释器——循环中间冒出一张审批卡片需要旁
+  白解释，这条短片没有旁白），(c) 完成得快。"How many files are in my
+  Downloads folder?"（下载文件夹里有多少个文件？）或者磁盘空间检查都可
+  以，而且比 hero 视频那个写文件的任务更简单/更快——这条短片不需要
+  Finder 镜头，只要屏幕上有一次真实的工具调用。
 
-### Beat (recorded in real time, edited down to a tight loop)
+### 节拍（实时录制，剪辑压缩成一段紧凑的循环）
 
-**On screen, in order:** hold the hotkey → live captions → release → the
-heard task shown on screen with the countdown bar and "Esc to cancel" for
-1.5s → **"Dispatched to Agent"** → (time-compress here) → the Agent tab's
-step log with a real tool call and its output genuinely visible on screen →
-the completion notification.
+**画面，按顺序：** 按住热键 → 实时字幕 → 松开 → 听到的任务显示在屏幕上，
+带倒计时条和 "Esc to cancel"，持续 1.5 秒 → **"Dispatched to Agent"** →
+（这里做时间压缩）→ Agent 标签页的步骤日志，屏幕上真实可见一次工具调用和
+它的输出 → 完成通知。
 
-**Say:**
+**说：**
 > "How many files are in my Downloads folder?"
+（中文含义：我的下载文件夹里有多少个文件？）
 
-**Must be visible:** the 1.5-second heard-transcript-and-countdown (this is
-what proves it isn't instant/fake — there's a real pause where the task could
-still be pulled back); a real command and its real output in the step log
-(the thing that makes this not look like a magic trick); the completion
-notification or the result appearing.
+**必须拍到：** 1.5 秒的听到任务转写加倒计时（这证明了它不是瞬间完成/假
+的——这里有一段真实的、任务还能被撤回的停顿）；步骤日志里一条真实的命令
+和它真实的输出（这是让这条短片不显得像变戏法的关键）；完成通知或结果出
+现。
 
-**Why the step log matters here specifically:** the landing page says plainly
-that Agent has real shell access, no sandbox, and returns drafts, not
-finished actions. A clip that only shows "task in → checkmark out" would
-contradict that copy by looking like magic. Showing the actual command in the
-step log is what keeps this clip honest.
+**为什么步骤日志在这里特别重要：** 官网文案明确说 Agent 有真实的 shell 访
+问权限、没有沙盒、返回的是草稿而不是已完成的操作。一条只展示"任务进去 →
+打勾出来"的短片会看起来像变魔术，跟这段文案矛盾。展示步骤日志里真实的命
+令，正是让这条短片保持诚实的关键。
 
-**On the time compression:** the real run may take anywhere from a few
-seconds to closer to a minute depending on the task. Record the whole thing,
-then cut it down — speed-ramp or jump-cut the waiting, not the content. Don't
-mock up a step log; use the one the real run produced.
+**关于时间压缩：** 真实运行可能花几秒到接近一分钟不等，取决于任务。把整
+个过程录下来，再剪短——对等待部分做变速或跳切，不动内容本身。不要伪造步
+骤日志；用真实运行产出的那一份。
 
-**Cursor and zoom:** still during the hold-and-speak and the 1.5s countdown;
-fine to move with purpose once you click into "View steps." Zoom (if added)
-frames just the step log's content area — same shot as the hero's Act 3
-primary zoom, just without the Finder cut afterward.
+**光标和缩放：** 按住说话和 1.5 秒倒计时期间保持不动；点进 "View steps"
+之后可以带着目的移动。如果加缩放，就框住步骤日志的内容区域——跟 hero 视
+频 Act 3 的主要缩放同一个镜头，只是之后没有 Finder 切换。
 
 ---
 
-## Recording mechanics
+## 录制机制
 
-These cover **capture and export**, not in-app recording settings — see
-"Screen Studio settings" above for auto-zoom, key display, and the shot lists;
-this section is what happens once a take is in the can.
+这些讲的是**拍摄和导出**，不是应用内的录制设置——应用内设置（自动缩放、
+按键显示、分镜表）见上面的"Screen Studio 设置"；这一节讲的是一条素材拍完
+之后发生的事。
 
-**Capture area:** record the **whole screen** in Screen Studio, not a cropped
-region — don't set up a capture area that's just the app window. Two things
-live at the edges that all four demos need: the listening pill sits
-bottom-center of the screen (not anchored to any one app window), and the
-menu bar icon at the top is how you switch modes without narration in the
-silent clips. A capture area tight around "just the app" cuts one or both
-off before you ever get to the editor. Every crop and zoom — the tight frames
-in the per-act shot lists above — gets added afterward **inside Screen
-Studio's own editor**, working from the full-screen source; there's no
-separate crop-in-a-different-tool step.
+**拍摄范围：** 在 Screen Studio 里录制**整个屏幕**，不要设置成只裁一小块
+区域——不要把拍摄范围设成"只有应用窗口"。有两样东西贴在屏幕边缘，四条演示
+都需要它们：监听小药丸出现在屏幕底部居中（不依附于任何一个应用窗口），而
+顶部的菜单栏图标是静音短片里不靠旁白切换模式的方式。如果拍摄范围只框住
+"应用本身"，进编辑器之前就会把其中一个或两个都裁掉。上面每一幕分镜表里的
+紧框、缩放，都是之后**在 Screen Studio 自己的编辑器里**、基于全屏素材加上
+去的；没有另外一个"在别的工具里裁剪"的步骤。
 
-**Resolution and aspect ratio:**
-- Hero video (Demo 1): 16:9, target **1920×1080** on export. Record at your
-  display's native resolution (or higher, if you record on a larger external
-  display) and let Screen Studio's export step downscale — going up from a
-  smaller capture looks worse than going down from a larger one.
-- Looping clips (Demos 2–4): no fixed container size has landed on the page
-  yet (that's a parallel, in-progress task), so export these at the **same
-  1920×1080 16:9** as the hero video. That gives whoever builds the page room
-  to crop to whatever the final tile shape turns out to be, rather than
-  needing a re-shoot.
+**分辨率和宽高比：**
+- Hero 视频（Demo 1）：16:9，导出目标 **1920×1080**。按你显示器的原生分
+  辨率录制（如果在更大的外接显示器上录，分辨率更高也没关系），让 Screen
+  Studio 的导出步骤做降采样——从小分辨率往上放大，比从大分辨率往下缩要难
+  看。
+- 循环短片（Demos 2–4）：目前官网还没定下固定的容器尺寸（那是另一项并行
+  进行中的任务），所以这几条也按跟 hero 视频**一样的 1920×1080 16:9** 导
+  出。这样不管最终页面上的卡片是什么形状，做页面的人都有裁剪的余地，不用
+  重新拍。
 
-**File size:** this is a static site with no CDN beyond what Vercel's own
-edge network provides, so keep files lean:
-- Hero video: aim under **8–10 MB** for a ~90-second 1080p clip. Screen
-  Studio's own export dialog has quality/bitrate controls — start with its
-  default MP4 export and check the resulting file size before shipping it; if
-  it comes in over budget, drop the export quality setting a notch rather
-  than shipping an oversized file, since there's no separate compression pass
-  planned after Screen Studio's export in this workflow.
-- Looping clips: each should be a few hundred KB to low single-digit MB —
-  they're a handful of seconds (or, for Demo 2, ~15s — still short), muted,
-  so there's no audio track to carry and a lower quality export setting is
-  fine here too, since fine text detail (the overlay's small type) matters
-  more than color fidelity.
+**文件大小：** 这是一个静态网站，除了 Vercel 自带的边缘网络之外没有别的
+CDN，所以文件要保持精简：
+- Hero 视频：一条约 90 秒的 1080p 短片，目标控制在 **8–10 MB** 以内。
+  Screen Studio 自己的导出面板有画质/码率控制——先用默认的 MP4 导出，检查
+  一下文件大小；如果超出预算，把导出画质调低一档，而不是发布一个超标的文
+  件，因为这个流程里 Screen Studio 导出之后没有另外安排一道压缩工序。
+- 循环短片：每条应该是几百 KB 到个位数 MB 之间——它们只有几秒钟（Demo 2
+  除外，约 15 秒，也还是很短），静音，没有音轨要承载，用更低的画质导出设
+  置也可以，因为这里画面里的细节文字（浮层里的小号字）比色彩还原度更重
+  要。
 
-**Formats:**
-- Export the hero video as **MP4 (H.264)** directly from Screen Studio, plus
-  a **poster frame** — a single still image shown before the visitor clicks
-  play, since it's click-to-play rather than autoplay. Screen Studio can
-  export a still from any frame in the timeline; pick one that reads as
-  "voice input tool" at a glance even paused — a mode-switch beat (badge
-  mid-flip) or the Agent step log in Act 3 both read better paused than a
-  static empty text field.
-- Export the looping clips as **MP4 (H.264)** as well, muted — Screen Studio
-  can export without audio, or just make sure nothing needs the track since
-  these are silent by design. The `loop`/`autoplay`/`muted` HTML treatment is
-  left to whoever wires up the page; the job here is a clean, seamlessly-
-  looping source file. Trim the in/out points in the editor so the loop
-  doesn't visibly jump — hold the final frame briefly (~1s) before the cut
-  back to the start in all three.
+**格式：**
+- Hero 视频直接从 Screen Studio 导出成 **MP4 (H.264)**，另外加一张**封面
+  帧**——一张单独的静态图片，在访客点击播放之前显示，因为这是点击播放而
+  不是自动播放。Screen Studio 可以从时间线上任意一帧导出静态图；挑一张即
+  使暂停也能一眼看出"这是个语音输入工具"的帧——一个模式切换节拍（徽标翻
+  到一半）或者 Act 3 的 Agent 步骤日志，暂停时都比一个空白文本框读起来更
+  好。
+- 循环短片也导出成 **MP4 (H.264)**，静音——Screen Studio 可以导出不带音
+  频的版本，或者干脆确保没有东西需要那条音轨，因为这些短片设计上就是静音
+  的。`loop`/`autoplay`/`muted` 这几个 HTML 处理留给做页面的人去接；这里
+  的任务是一份干净、能无缝循环的源文件。在编辑器里剪好入点和出点，让循环
+  看不出跳动——三条短片都在切回开头之前，把最后一帧短暂停留（约 1 秒）。
 
-**What to avoid capturing:**
-- **API keys.** Never have `Settings → AI model` or `Settings → Speech
-  recognition` open with a key field visible mid-recording — saved keys
-  render masked (e.g. `sk-b...81ff`) in the UI already, but don't rely on
-  that; just don't have those settings screens open during a take that will
-  ship.
-- **Real file names and paths.** The Agent step log and any file-listing or
-  file-writing tool output will show whatever's actually in your
-  Downloads/Desktop — check the task you pick doesn't surface a personal or
-  embarrassing file name before you commit to that take. This matters more
-  than usual for the hero's Act 3, since it deliberately shows a real
-  Desktop in Finder.
-- **Real names in the menu bar or window titles.** macOS shows the logged-in
-  user's name in a few system-level spots (e.g. Control Center, sharing
-  sheets) — steer clear of opening those during a take, and check window
-  titles of whatever app you're dictating into for anything identifying.
-- **Notification content from other apps.** If Slack/Mail/Messages
-  notifications are enabled, a stray banner mid-recording can leak someone
-  else's message. Turn on Do Not Disturb for every take.
+**要避免拍到的东西：**
+- **API 密钥。** 正式发布的录制里，任何一次录制都不要让 `Settings → AI
+  model` 或 `Settings → Speech recognition` 开着、密钥字段可见——保存的
+  密钥在界面上已经会打码显示（比如 `sk-b...81ff`），但别指望这个；正式录
+  制期间就是不要打开这些设置页面。
+- **真实的文件名和路径。** Agent 的步骤日志，以及任何文件列表或文件写入
+  类工具的输出，都会显示你 Downloads/Desktop 里实际存在的东西——挑任务之
+  前，检查一下会不会露出私人或尴尬的文件名。这一点对 hero 视频的 Act 3
+  尤其重要，因为它故意在 Finder 里展示真实的桌面。
+- **菜单栏或窗口标题里的真实姓名。** macOS 在少数系统级的地方（比如控制
+  中心、分享面板）会显示登录用户的名字——正式录制期间避开打开这些地方，也
+  检查一下你在听写的那个应用的窗口标题有没有任何能识别身份的东西。
+- **其他应用的通知内容。** 如果 Slack/Mail/Messages 的通知是开着的，录制
+  中途冒出的一条通知横幅可能会泄露别人的消息。每次正式录制都打开勿扰模
+  式。
 
 ---
 
-## What I couldn't verify or script
+## 我没能验证或没法写进脚本的部分
 
-- **`USER_GUIDE.md`'s "5 tabs" (输入/历史/问答/Agent/设置) is stale.** The
-  current main window (`AppModel.AppTab`) has four: **Sessions, Dictation,
-  Memory, Settings** — Ask and Agent history merged into one Sessions list
-  after the 2026-08-14 redesign. No demo routes through the main window's
-  tabs, so this didn't change a beat, but it would have been wrong to script
-  "open the Q&A tab."
-- **The mode-switch gesture (the two Switch beats in the hero) is verified
-  precisely from the overlay's SwiftUI source, not from watching a recording
-  of it.**
-  `OverlayController.swift`'s listening layout shows a `ModeTag` badge next to
-  the waveform plus, while the hotkey is held and nothing's been spoken yet, a
-  "Tab switches to [other modes]" row; tapping Tab flips the badge live; a
-  quick press-Tab-release (under the ~0.3s hold threshold) shows a "Mode
-  changed" toast with the new mode's name underneath, staying up ~1.2s
-  (`OverlayHideBehavior.hideBehavior`). I'm confident in this timing and
-  layout because it's directly in the state machine, but I did not have a
-  screen recording to sanity-check the actual animation reads as clearly on
-  screen as the code implies — worth a rehearsal look before the real take.
-- **The "Remembered: X → Y" acknowledgement's on-screen visibility (Demo 2)
-  was verified from code, not from watching it happen.** The owner has
-  confirmed by hand that voice correction and the dictionary write genuinely
-  work; what I traced through `AppModel.swift` and `OverlayController.swift`
-  is specifically *where it renders and for how long* — for the Direct-mode
-  path this clip uses, it's a line under the delivery toast, alive for up to
-  8 seconds (the re-armed correction window), not a separate popup. See the
-  callout in Demo 2 for the full trace and why I'm flagging this rather than
-  asserting it as watched-and-confirmed.
-- **Whether "Vercel" will mishear on demand is not guaranteed.** It happened
-  for real on this machine once (there's a live `Versale → Vercel` row in the
-  entity dictionary, confidence 0.8, origin "owner"), which is why Demo 2 is
-  built around it, but ASR mishearing isn't reproducible on command. Both
-  demos that depend on it (this revision removed the correction loop from
-  the hero, so now only Demo 2 needs it) have an explicit rehearsal step and
-  a fallback instruction.
-- **The hero's Agent task (Act 3) — "look up the latest Next.js version and
-  save it to a file" — is scripted as the strongest available payoff (a real
-  file appearing on the Desktop), but I could not verify from the code which
-  specific tool the Agent Runtime will choose for "save it to a text file,"
-  only that the approval-card gate won't stop it (it isn't a named
-  destructive operation).** I flagged this in Act 3 with an explicit
-  rehearse-first instruction and a simpler, guaranteed fallback task
-  (disk-space check, no file write) if the stronger version doesn't behave
-  predictably or takes too long to edit cleanly.
-- **Where the correction loop lives, stated plainly:** it is not in the hero
-  at all, not even trimmed — see Demo 1's "Two decisions" section for the
-  cost breakdown that ruled out even a cheap version. It lives entirely in
-  Demo 2, run at its own ~15s pace rather than compressed to match the other
-  two loops. Nowhere else in this round.
-- **The hero's closing beat, stated plainly:** Agent's completion (the
-  notification, the result, the Finder cutaway) is the video's ending. There
-  is no separate "proof it stuck" callback — with the correction loop out of
-  the hero, there was nothing left for a callback to refer back to, and
-  Agent's finish is a stronger close on its own than that callback would have
-  been.
-- **The Screen Studio specifics (the auto-zoom setting's exact name, that a
-  record-time manual-zoom shortcut doesn't exist and is only an open feature
-  request, and that key-display is a real toggle) are taken as given from
-  the brief, not independently verified against the app** — Screen Studio is
-  outside this repo, so I had no source to check it against the way I could
-  check everything else in this doc. If any of those three specifics turn out
-  to not match the installed version, the shot lists and cursor guidance
-  above still hold; only the exact settings-menu path would need correcting.
-- **No dedicated "used the web" indicator exists in the Ask UI.** The landing
-  page copy says Ask will "cite what it used," and the answer is rendered as
-  Markdown, so an inline link is possible if the model includes one, but
-  there's no separate citations panel or badge to point the camera at. Demo 3
-  (and the hero's Ask beat) lean on the "Searching and answering…" status
-  text instead, since that's the one on-screen, narration-free signal that's
-  actually guaranteed to appear.
-- **The Transcribe clip's duration is a judgment call, not a clean pass.**
-  See the callout at the top of Demo 2 — the full correction-and-remember
-  loop realistically needs ~15 seconds, not the "handful of seconds" the
-  other two loops target, because of a real API round-trip and a note that
-  needs to be legible, not because of padding. I proposed letting this one
-  clip run longer rather than cutting content to force a uniform length, with
-  a specific shorter fallback if page layout ends up needing all three loops
-  the same length.
-- **Nothing else was dropped for not existing.** Every other beat scripted
-  above maps to a real, currently-shipping code path.
+- **`USER_GUIDE.md` 里说的"5 个标签页"（输入/历史/问答/Agent/设置）已经
+  过时。** 现在的主窗口（`AppModel.AppTab`）只有四个：**Sessions、
+  Dictation、Memory、Settings**——2026-08-14 那次重新设计之后，Ask 和
+  Agent 的历史合并成了一个 Sessions 列表。没有任何一条演示会走到主窗口的
+  标签页里，所以这个事实没有改变任何节拍，但如果脚本里写"打开 Q&A 标签
+  页"就会是错的。
+- **hero 视频里的模式切换手势（两个 Switch 节拍）是严格照着浮层的
+  SwiftUI 源码核对的，不是看录像核对的。** `OverlayController.swift` 的
+  监听态布局，在按住热键、还没说任何话的时候，会在波形旁边显示一个
+  `ModeTag` 徽标，加一行 "Tab switches to [other modes]"；按 Tab 会让徽
+  标实时翻转；快速按下-松开 Tab（在约 0.3 秒的长按阈值以内）会显示一个
+  "Mode changed" 提示条，下面写着新模式的名字，停留约 1.2 秒
+  （`OverlayHideBehavior.hideBehavior`）。我对这个时序和布局有信心，因为
+  它直接来自状态机代码，但我没有一份屏幕录像去确认这个动画在屏幕上读起来
+  是不是真的跟代码暗示的一样清楚——正式录制前值得先排练看一眼。
+- **"Remembered: X → Y" 确认提示的屏幕可见性（Demo 2）是从代码验证的，
+  不是看录像验证的。** 你已经亲手确认过语音纠正和词典写入确实是有效
+  的；我在 `AppModel.swift` 和 `OverlayController.swift` 里追踪的具体是
+  *它渲染在哪里、停留多久*——对于这条短片用的 Direct 模式路径来说，它是
+  投递提示条下面的一行，最多存活 8 秒（重新武装的纠正窗口），不是单独的
+  弹窗。完整的追踪过程和我为什么要这样标注而不是直接断言"已看过确认"，见
+  Demo 2 里的说明。
+- **"Vercel" 会不会按需听错，这一点不保证。** 它在这台机器上真实发生过
+  一次（词典里有一条真实的 `Versale → Vercel` 条目，置信度 0.8，来源
+  "owner"），这也是 Demo 2 围绕它搭建的原因，但 ASR 的听错不是能命令重现
+  的。依赖它的两条演示（这一版把纠错循环从 hero 视频里拿掉了，所以现在只
+  剩 Demo 2 需要它）都有明确的排练步骤和退路方案。
+- **hero 视频里 Agent 的任务（Act 3）——"查一下 Next.js 最新版本并保存
+  到文件里"——是按能拿到的最强回报（一个真实文件出现在桌面上）来写的，但
+  我没法从代码里验证 Agent Runtime 具体会为"保存到一个文本文件"选哪个工
+  具，只能确认审批卡片那道门不会拦住它（因为它不是一个命名的破坏性操
+  作）。** 我在 Act 3 里明确标注了要先排练，并给了一个更简单、能保证成功
+  的退路任务（磁盘空间检查，不写文件），以防更强的版本表现不稳定，或者剪
+  辑起来时长不好控制。
+- **纠错循环放在哪里，明说一遍：** 它完全不在 hero 视频里，一点都没剪进
+  去——为什么，见 Demo 1"两个决定"一节里的成本核算，连精简版都被排除
+  了。它完整地放在 Demo 2 里，按自己约 15 秒的节奏走。这一版里别的地方都
+  没有。
+- **hero 视频的收尾节拍，明说一遍：** Agent 的完成（通知、结果、Finder
+  镜头）就是整段视频的结尾。没有单独的"证明它真的记住了"的回访桥段——纠
+  错循环挪出 hero 视频之后，也就没有什么可以给回访桥段回访的了，而
+  Agent 的完成本身就比那个回访桥段更有力的结尾。
+- **Screen Studio 的具体设置（自动缩放选项的确切名字、录制时没有手动缩
+  放快捷键而且只是一个开放的功能请求、按键显示是一个真实的开关）是照需求
+  文档里给的原样采用，没有独立核对过应用本身**——Screen Studio 不在这个
+  仓库里，所以我没有像核对文档里其他内容那样的源码可以核对它。如果这三
+  个具体细节里有任何一个跟实际安装的版本对不上，上面的分镜表和光标指引
+  依然成立；只有具体的设置菜单路径需要更正。
+- **Ask 界面里没有专门的"用了网页"指示器。** 官网文案说 Ask 会"引用它用
+  到的来源"，答案是以 Markdown 渲染的，所以如果模型自己给了链接，行内链
+  接是可能出现的，但没有单独的引用面板或徽标可以给镜头对准。Demo 3（和
+  hero 视频的 Ask 节拍）都靠 "Searching and answering…" 状态文字来传达
+  这一点，因为那是唯一一个保证会出现的、屏幕上的、不靠旁白的信号。
+- **Transcribe 短片的时长是一个判断取舍，不是干净利落的一次通过。** 见
+  Demo 2 开头的说明——完整的纠错-记住循环现实中需要约 15 秒，而不是另外
+  两条循环短片目标的"几秒钟"，这是因为真实的 API 往返和一条需要清晰可读
+  的提示，不是因为注了水。我建议让这一条短片跑得更长一些，而不是为了凑
+  统一时长去砍内容，同时给了一个更短的退路方案，以防页面布局最终需要三
+  条循环长度一致。
+- **没有别的东西是因为"不存在"而被拿掉的。** 上面写到的每一个其他节拍，
+  都对应一段真实的、目前在生产环境里跑着的代码路径。
