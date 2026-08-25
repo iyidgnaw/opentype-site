@@ -3,8 +3,8 @@
  *
  * One entry per string rather than two parallel DOM trees: duplicated markup
  * drifts the moment one side is edited alone, and it doubles what a screen
- * reader has to walk. `index.html` ships the Chinese copy inline so the page
- * still reads correctly if this script never loads.
+ * reader has to walk. `index.html` and `releases.html` ship the English copy
+ * inline so each page still reads correctly if this script never loads.
  */
 const COPY = {
   zh: {
@@ -14,6 +14,7 @@ const COPY = {
     skip: "跳到主要内容",
 
     "nav.github": "GitHub",
+    "nav.releases": "更新日志",
 
     "hero.eyebrow": "macOS · Apple Silicon · 本地优先",
     "hero.title": "把口语变成<br />可以直接用的文字",
@@ -28,6 +29,7 @@ const COPY = {
     "hero.hudAlt": "OpenType 录音浮层示意",
     "hero.hudCaption": "把刚才那段会议记录整理成待办",
     "hero.hudMode": "Agent",
+    "hero.updates": '1.2.0 有什么变化：<a href="releases.html">看更新日志</a>。',
 
     "modes.title": "一个快捷键，三种模式",
     "modes.lede": "录音时说一句「Agent 模式」之类的口令，就能临时切换这一次的模式。",
@@ -94,6 +96,68 @@ const COPY = {
       "安装脚本会问你语音识别放在哪里跑——不确定就按回车用默认的本机识别。纯听写不需要 API Key，也不需要联网。",
     "closing.source": "在 GitHub 上看源码",
 
+    "releases.html.title": "更新日志 — OpenType",
+    "releases.back": "← 回到 OpenType",
+    "releases.eyebrow": "更新日志",
+    "releases.title": "每个版本都改了什么",
+    "releases.lede":
+      "按时间倒序排列，为想知道「要不要装」「要不要更新」的人做了精简。完整说明和下载都在 GitHub 上。",
+    "releases.current": "当前版本",
+    "releases.fullNotes": "完整说明与下载见 GitHub →",
+    "releases.heading.fixed": "修复",
+    "releases.heading.new": "新增",
+    "releases.heading.knownGaps": "已知未做",
+
+    "releases.120.date": "2026年8月25日",
+    "releases.120.summary":
+      "修的是「产品不再做它说它在做的事」——一张接口全是空的追问卡片、一段停不下来的录音，还有四处类似的问题。",
+    "releases.120.fixed.1":
+      "问答卡片的追问功能是死的：文本框、麦克风按钮、「展开说说」「换个说法」都没接上任何东西，打完字按回车什么都不会发生。",
+    "releases.120.fixed.2":
+      "点麦克风按钮开始的录音停不下来：能停止的按钮被一个写着「松开结束」的胶囊盖住了，而那是一个你从没按过的键。现在这种录音会显示「点击结束」。",
+    "releases.120.fixed.3":
+      "MCP 服务器改完保存后立刻生效，而且只重连真正改动过的那一台——不会因为改一台，其余几台的工具都跟着断线几秒。",
+    "releases.120.fixed.4":
+      "「重置输入历史」现在真的会清掉那份记录每次提问和任务前 ~200 字的调试日志。它以前会在一次「不可撤销」的重置后原样留在磁盘上；这份日志也补上了正经的文件权限和 5 MB 大小上限。",
+    "releases.120.fixed.5": "记忆整理出了问题，现在可以回滚了——从最近的一次开始，一次退一步。",
+    "releases.120.fixed.6":
+      "「平均等待」不再把你在 Review 面板里阅读、修改的时间算作系统延迟；听写和问答也不再合并成一个数字。",
+    "releases.120.gaps.1":
+      "Anthropic 作为模型提供方、远程 Whisper、真实 MCP server——这三条还没有在真实链路上验证过，都需要真实密钥或硬件才能验证。",
+    "releases.120.gaps.2": "MCP 保存时如果连接失败，现在还是要重新打开面板才能看到。",
+
+    "releases.110.date": "2026年8月15日",
+    "releases.110.summary":
+      "1.1.0 修的是「产品不再告诉你它在做什么」——现在它会说清楚自己在做什么，也会告诉你它悄悄学到了什么。",
+    "releases.110.fixed.1":
+      "首次启动那次沉默的 ~460 MB 模型下载，看起来像卡死了，现在会显示进度。下载期间说的话也会被留着，等模型就绪再识别，不会被丢掉。",
+    "releases.110.fixed.2":
+      "词典学习现在看得见了：被改写过的听写结果会说明改了几个词、改了哪些；一次纠正会告诉你它教会了词典什么；猜错的别名也可以撤销。",
+    "releases.110.fixed.3":
+      "那个有 27 种语言可选的听写语言选择器，以前选了也不会改变识别结果，现在真的会生效。",
+    "releases.110.fixed.4":
+      "启动时悄悄超时的 MCP 工具服务器，以前看起来和正常工作的一模一样，现在那一行会告诉你发生了什么、为什么。",
+    "releases.110.new.1":
+      "选用哪个模型现在能在设置里改，而不是只能通过打包后的应用根本设不了的环境变量。",
+    "releases.110.new.2":
+      "新增：有新版本会提醒你、开机自启、英文界面、可以搜索、逐条删除、导出的历史记录。终端不再接收自动插入的听写内容，因为在终端里一个换行就是一条命令。",
+
+    "releases.100.date": "2026年8月15日",
+    "releases.100.summary":
+      "会学习你的术语的听写、按新设计重做的主窗口，还有看得见、配得了的 Agent 工具。",
+    "releases.100.new.1":
+      "你的术语词典现在会在识别前提示语音引擎，识别后再校正结果；在面板里改一个词，这个修正会被记住，而不是用完就扔。",
+    "releases.100.new.2":
+      "新增可选的「轻整理」听写：靠固定规则去掉口头禅、修正空格，不经过模型，跟纯听写一样私密、一样快。",
+    "releases.100.new.3":
+      "主窗口按新设计重做：一个侧边栏加一个主区域，取代了原来五个平起平坐的标签页；在打开的会话里再说一句，是接着说，不是从头开始。",
+    "releases.100.new.4":
+      "Agent 内置的工具集在设置里可以看到，MCP 服务器可以在界面里增删，会删除或覆盖文件的命令现在会先问你。",
+    "releases.100.fixed.1":
+      "部分热键预设下模式切换完全不起作用；一台有问题的 MCP server 会让整个应用起不来；听写内容会经由记忆整理悄悄传到云端，与「听写不经过模型」的承诺相悖。",
+    "releases.100.note":
+      "值得说清楚的是：这是一次大规模重写，不是所有部分都手动跑过。重做的窗口和模式切换在真机上跑过、确认可用。语音纠错、Agent 工具页、连接真实 MCP server 这三处只过了自动化测试，没有人手动走完整流程——如果要挑毛病，从这三处开始。",
+
     "footer.built": "为 macOS 打造 · 需要 Apple Silicon",
     "footer.copy": "© 2026 OpenType",
   },
@@ -105,6 +169,7 @@ const COPY = {
     skip: "Skip to content",
 
     "nav.github": "GitHub",
+    "nav.releases": "Releases",
 
     "hero.eyebrow": "macOS · Apple Silicon · Local-first",
     "hero.title": "Speech that arrives<br />as usable text",
@@ -119,6 +184,7 @@ const COPY = {
     "hero.hudAlt": "Illustration of the OpenType recording overlay",
     "hero.hudCaption": "turn that meeting into a to-do list",
     "hero.hudMode": "Agent",
+    "hero.updates": 'New in 1.2.0: <a href="releases.html">what changed</a>.',
 
     "modes.title": "One hotkey, three modes",
     "modes.lede":
@@ -186,6 +252,70 @@ const COPY = {
       "The installer asks where speech recognition should run — press Return for the on-device default if you are not sure. Plain dictation needs no API key and no network.",
     "closing.source": "read the source on GitHub",
 
+    "releases.html.title": "Release notes — OpenType",
+    "releases.back": "← Back to OpenType",
+    "releases.eyebrow": "Release notes",
+    "releases.title": "What changed, release by release",
+    "releases.lede":
+      "Newest first, condensed for someone deciding whether to install or update. The full notes and the download for each version are on GitHub.",
+    "releases.current": "Current",
+    "releases.fullNotes": "Full notes and download on GitHub →",
+    "releases.heading.fixed": "Fixed",
+    "releases.heading.new": "New",
+    "releases.heading.knownGaps": "Known gaps",
+
+    "releases.120.date": "August 25, 2026",
+    "releases.120.summary":
+      "Fixes for things the product claimed to do and didn't — a follow-up card wired to nothing, a recording with no visible way to stop, and four more like it.",
+    "releases.120.fixed.1":
+      "The Ask result card's follow-up controls — the text box, the microphone button, \"say more,\" \"rephrase\" — were wired to nothing. Typing an answer and pressing Return did nothing at all.",
+    "releases.120.fixed.2":
+      "A recording started by that microphone button had no visible way to stop: the button was hidden under a pill reading \"release to finish,\" a key you never pressed. It now says \"click to finish\" instead.",
+    "releases.120.fixed.3":
+      "Saved MCP server changes now take effect immediately, and only the server you actually edited reconnects — changing one no longer drops every other server's tools for a few seconds.",
+    "releases.120.fixed.4":
+      "\"Reset input history\" now actually clears the debug log that kept the first ~200 characters of every question and task. It used to survive a reset the dialog called irreversible; that log also got real file permissions and a 5 MB cap.",
+    "releases.120.fixed.5":
+      "A bad memory-consolidation run can now be rolled back, most recent first, one run at a time.",
+    "releases.120.fixed.6":
+      "The \"average wait\" stat no longer counts time spent reading and editing in the Review panel as system latency, and dictation and Ask times are no longer averaged into one number.",
+    "releases.120.gaps.1":
+      "Anthropic as a provider, remote Whisper, and a real MCP server are all still unverified end to end — each needs a real key or real hardware to exercise.",
+    "releases.120.gaps.2":
+      "A save-time MCP connection failure still doesn't show up until you close and reopen the panel.",
+
+    "releases.110.date": "August 15, 2026",
+    "releases.110.summary":
+      "A product that had stopped telling you what it was doing. This release makes it say so, and shows what it has quietly learned.",
+    "releases.110.fixed.1":
+      "The silent first-run download of the ~460 MB speech model — which looked like a hung app — now shows progress. You can talk while it downloads; your words wait for the model instead of being dropped.",
+    "releases.110.fixed.2":
+      "Dictionary learning is now visible: a rewritten transcript says how many words it changed and which, a correction says what it taught, and a wrong guess can be undone.",
+    "releases.110.fixed.3":
+      "The 27-language transcription picker used to change nothing about the result. It now actually reaches the recognizer.",
+    "releases.110.fixed.4":
+      "An MCP tool server that silently timed out at startup used to look identical to one that worked. The row now says which happened, and why.",
+    "releases.110.new.1":
+      "Model choice moved into Settings, instead of only being set through an environment variable a packaged app can't set.",
+    "releases.110.new.2":
+      "Update notifications, launch at login, an English interface, and history you can search, delete one entry at a time, and export. Terminals stopped receiving auto-inserted dictation, since a pasted newline there is a command.",
+
+    "releases.100.date": "August 15, 2026",
+    "releases.100.summary":
+      "Dictation that learns your terms, a main window rebuilt around what you came to do, and agent tools you can actually see and configure.",
+    "releases.100.new.1":
+      "Your entity dictionary now biases speech recognition before it transcribes and rewrites the result afterward, and a correction teaches the dictionary instead of being thrown away.",
+    "releases.100.new.2":
+      "An optional \"tidy\" cleanup: filler words and spacing fixed by plain rules, no model call, so it stays as private and as fast as plain dictation.",
+    "releases.100.new.3":
+      "The main window was rebuilt: a sidebar and one main view instead of five equal tabs, with conversations you can continue instead of restarting.",
+    "releases.100.new.4":
+      "The agent's built-in toolset is listed in Settings, MCP servers can be added and removed from the UI, and commands that delete or overwrite files now ask before running.",
+    "releases.100.fixed.1":
+      "Mode switching didn't work at all on some hotkey presets, one bad MCP server could stop the whole app from starting, and dictation was quietly reaching the cloud through memory consolidation despite the promise that dictation never touches a model.",
+    "releases.100.note":
+      "Worth being honest about: this was a large rewrite, and not all of it was hand-run. The rebuilt window and mode switching were run and seen working on a real Mac. Voice correction, the Agent tools screen, and connecting a real MCP server were covered by automated tests but not exercised end to end by a person — those are the areas to be suspicious of.",
+
     "footer.built": "Built for macOS · Apple Silicon required",
     "footer.copy": "© 2026 OpenType",
   },
@@ -218,7 +348,12 @@ function apply(lang) {
 
   document.documentElement.lang = dict["html.lang"];
   document.documentElement.dataset.lang = lang;
-  document.title = dict["html.title"];
+
+  // Each page can point at its own title key via data-i18n-title on <html>
+  // (index.html has none, so it keeps the shared "html.title" default).
+  const titleKey = document.documentElement.dataset.i18nTitle || "html.title";
+  const title = dict[titleKey];
+  if (title !== undefined) document.title = title;
 
   for (const node of document.querySelectorAll("[data-i18n]")) {
     const value = dict[node.dataset.i18n];

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-i18n-title="releases.html.title">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Release notes — OpenType</title>
+    <meta
+      name="description"
+      content="What changed in each OpenType release, from 1.0.0 to 1.2.0 — condensed, honest about what still doesn't work, and linked to the full notes on GitHub."
+    />
+    <meta name="theme-color" content="#0b0d10" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+
+    <meta property="og:title" content="Release notes — OpenType" />
+    <meta
+      property="og:description"
+      content="What changed in each OpenType release, from 1.0.0 to 1.2.0 — condensed, and honest about what still doesn't work."
+    />
+    <meta property="og:type" content="website" />
+  </head>
+
+  <body>
+    <!-- Ambient sound-wave field, same as index.html: purely decorative. -->
+    <div class="ambient" aria-hidden="true">
+      <svg class="ambient__band ambient__band--a" viewBox="0 0 2880 240" preserveAspectRatio="none">
+        <path d="M0,120 q180,-72 360,0 t360,0 t360,0 t360,0 t360,0 t360,0 t360,0 t360,0 L2880,240 L0,240 Z" />
+      </svg>
+      <svg class="ambient__band ambient__band--b" viewBox="0 0 2880 240" preserveAspectRatio="none">
+        <path d="M0,120 q180,-96 360,0 t360,0 t360,0 t360,0 t360,0 t360,0 t360,0 t360,0 L2880,240 L0,240 Z" />
+      </svg>
+      <svg class="ambient__band ambient__band--c" viewBox="0 0 2880 240" preserveAspectRatio="none">
+        <path d="M0,120 q180,-54 360,0 t360,0 t360,0 t360,0 t360,0 t360,0 t360,0 t360,0 L2880,240 L0,240 Z" />
+      </svg>
+    </div>
+
+    <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+    <header class="topbar">
+      <div class="shell topbar__inner">
+        <a class="wordmark" href="index.html">
+          <span class="wordmark__dot" aria-hidden="true"></span>
+          OpenType
+        </a>
+
+        <div class="topbar__actions">
+          <a
+            class="ghlink"
+            href="https://github.com/iyidgnaw/OpenType"
+            target="_blank"
+            rel="noopener"
+          >
+            <svg class="ghlink__mark" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+              <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+            </svg>
+            <span class="ghlink__label" data-i18n="nav.github">GitHub</span>
+          </a>
+
+          <div class="lang" role="group" aria-label="Language / 语言">
+            <button type="button" class="lang__btn" data-set-lang="zh" aria-pressed="false">
+              中文
+            </button>
+            <button type="button" class="lang__btn" data-set-lang="en" aria-pressed="true">
+              EN
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="section releases-head">
+        <div class="shell">
+          <a class="release__back" href="index.html" data-i18n="releases.back">← Back to OpenType</a>
+          <p class="eyebrow" data-i18n="releases.eyebrow">Release notes</p>
+          <h1 class="section__title" data-i18n="releases.title">What changed, release by release</h1>
+          <p class="section__lede" data-i18n="releases.lede">Newest first, condensed for someone deciding whether to install or update. The full notes and the download for each version are on GitHub.</p>
+        </div>
+      </section>
+
+      <section class="section section--alt">
+        <div class="shell">
+          <div class="releases">
+
+            <!-- ── 1.2.0 ─────────────────────────────────────────────── -->
+            <article class="release" id="v1-2-0">
+              <div class="release__head">
+                <h2 class="release__version">
+                  1.2.0
+                  <span class="release__badge" data-i18n="releases.current">Current</span>
+                </h2>
+                <time class="release__date" datetime="2026-08-25" data-i18n="releases.120.date">August 25, 2026</time>
+              </div>
+
+              <p class="release__summary" data-i18n="releases.120.summary">Fixes for things the product claimed to do and didn't — a follow-up card wired to nothing, a recording with no visible way to stop, and four more like it.</p>
+
+              <div class="release__section">
+                <h3 data-i18n="releases.heading.fixed">Fixed</h3>
+                <ul class="release__list">
+                  <li data-i18n="releases.120.fixed.1">The Ask result card's follow-up controls — the text box, the microphone button, "say more," "rephrase" — were wired to nothing. Typing an answer and pressing Return did nothing at all.</li>
+                  <li data-i18n="releases.120.fixed.2">A recording started by that microphone button had no visible way to stop: the button was hidden under a pill reading "release to finish," a key you never pressed. It now says "click to finish" instead.</li>
+                  <li data-i18n="releases.120.fixed.3">Saved MCP server changes now take effect immediately, and only the server you actually edited reconnects — changing one no longer drops every other server's tools for a few seconds.</li>
+                  <li data-i18n="releases.120.fixed.4">"Reset input history" now actually clears the debug log that kept the first ~200 characters of every question and task. It used to survive a reset the dialog called irreversible; that log also got real file permissions and a 5 MB cap.</li>
+                  <li data-i18n="releases.120.fixed.5">A bad memory-consolidation run can now be rolled back, one run at a time, oldest first.</li>
+                  <li data-i18n="releases.120.fixed.6">The "average wait" stat no longer counts time spent reading and editing in the Review panel as system latency, and dictation and Ask times are no longer averaged into one number.</li>
+                </ul>
+              </div>
+
+              <div class="release__section">
+                <h3 data-i18n="releases.heading.knownGaps">Known gaps</h3>
+                <ul class="release__list">
+                  <li data-i18n="releases.120.gaps.1">Anthropic as a provider, remote Whisper, a real MCP server, and voice correction with an actual microphone are all still unverified end to end — each needs a real key or real hardware to exercise.</li>
+                  <li data-i18n="releases.120.gaps.2">A save-time MCP connection failure still doesn't show up until you close and reopen the panel.</li>
+                </ul>
+              </div>
+
+              <a class="release__link" href="https://github.com/iyidgnaw/OpenType/releases/tag/v1.2.0" target="_blank" rel="noopener" data-i18n="releases.fullNotes">Full notes and download on GitHub →</a>
+            </article>
+
+            <!-- ── 1.1.0 ─────────────────────────────────────────────── -->
+            <article class="release" id="v1-1-0">
+              <div class="release__head">
+                <h2 class="release__version">1.1.0</h2>
+                <time class="release__date" datetime="2026-08-15" data-i18n="releases.110.date">August 15, 2026</time>
+              </div>
+
+              <p class="release__summary" data-i18n="releases.110.summary">A product that had stopped telling you what it was doing. This release makes it say so, and shows what it has quietly learned.</p>
+
+              <div class="release__section">
+                <h3 data-i18n="releases.heading.fixed">Fixed</h3>
+                <ul class="release__list">
+                  <li data-i18n="releases.110.fixed.1">The silent first-run download of the ~460 MB speech model — which looked like a hung app — now shows progress. You can talk while it downloads; your words wait for the model instead of being dropped.</li>
+                  <li data-i18n="releases.110.fixed.2">Dictionary learning is now visible: a rewritten transcript says how many words it changed and which, a correction says what it taught, and a wrong guess can be undone.</li>
+                  <li data-i18n="releases.110.fixed.3">The 27-language transcription picker used to change nothing about the result. It now actually reaches the recognizer.</li>
+                  <li data-i18n="releases.110.fixed.4">An MCP tool server that silently timed out at startup used to look identical to one that worked. The row now says which happened, and why.</li>
+                </ul>
+              </div>
+
+              <div class="release__section">
+                <h3 data-i18n="releases.heading.new">New</h3>
+                <ul class="release__list">
+                  <li data-i18n="releases.110.new.1">Model choice moved into Settings, instead of only being set through an environment variable a packaged app can't set.</li>
+                  <li data-i18n="releases.110.new.2">Update notifications, launch at login, an English interface, and history you can search, delete one entry at a time, and export. Terminals stopped receiving auto-inserted dictation, since a pasted newline there is a command.</li>
+                </ul>
+              </div>
+
+              <a class="release__link" href="https://github.com/iyidgnaw/OpenType/releases/tag/v1.1.0" target="_blank" rel="noopener" data-i18n="releases.fullNotes">Full notes and download on GitHub →</a>
+            </article>
+
+            <!-- ── 1.0.0 ─────────────────────────────────────────────── -->
+            <article class="release" id="v1-0-0">
+              <div class="release__head">
+                <h2 class="release__version">1.0.0</h2>
+                <time class="release__date" datetime="2026-08-15" data-i18n="releases.100.date">August 15, 2026</time>
+              </div>
+
+              <p class="release__summary" data-i18n="releases.100.summary">Dictation that learns your terms, a main window rebuilt around what you came to do, and agent tools you can actually see and configure.</p>
+
+              <div class="release__section">
+                <h3 data-i18n="releases.heading.new">New</h3>
+                <ul class="release__list">
+                  <li data-i18n="releases.100.new.1">Your entity dictionary now biases speech recognition before it transcribes and rewrites the result afterward, and a correction teaches the dictionary instead of being thrown away.</li>
+                  <li data-i18n="releases.100.new.2">An optional "tidy" cleanup: filler words and spacing fixed by plain rules, no model call, so it stays as private and as fast as plain dictation.</li>
+                  <li data-i18n="releases.100.new.3">The main window was rebuilt: a sidebar and one main view instead of five equal tabs, with conversations you can continue instead of restarting.</li>
+                  <li data-i18n="releases.100.new.4">The agent's built-in toolset is listed in Settings, MCP servers can be added and removed from the UI, and commands that delete or overwrite files now ask before running.</li>
+                </ul>
+              </div>
+
+              <div class="release__section">
+                <h3 data-i18n="releases.heading.fixed">Fixed</h3>
+                <ul class="release__list">
+                  <li data-i18n="releases.100.fixed.1">Mode switching didn't work at all on some hotkey presets, one bad MCP server could stop the whole app from starting, and dictation was quietly reaching the cloud through memory consolidation despite the promise that dictation never touches a model.</li>
+                </ul>
+              </div>
+
+              <p class="release__note" data-i18n="releases.100.note">Worth being honest about: this was a large rewrite, and not all of it was hand-run. The rebuilt window and mode switching were run and seen working on a real Mac. Voice correction, the Agent tools screen, and connecting a real MCP server were covered by automated tests but not exercised end to end by a person — those are the areas to be suspicious of.</p>
+
+              <a class="release__link" href="https://github.com/iyidgnaw/OpenType/releases/tag/v1.0.0" target="_blank" rel="noopener" data-i18n="releases.fullNotes">Full notes and download on GitHub →</a>
+            </article>
+
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="shell footer__inner">
+        <span data-i18n="footer.built">Built for macOS · Apple Silicon required</span>
+        <span class="footer__sep" aria-hidden="true">·</span>
+        <span data-i18n="footer.copy">© 2026 OpenType</span>
+      </div>
+    </footer>
+
+    <script src="i18n.js"></script>
+  </body>
+</html>
