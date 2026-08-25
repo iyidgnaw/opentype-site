@@ -29,13 +29,13 @@ const COPY = {
     "hero.hudAlt": "OpenType 录音浮层示意",
     "hero.hudCaption": "把刚才那段会议记录整理成待办",
     "hero.hudMode": "Agent",
-    "hero.updates": '1.2.0 有什么变化：<a href="releases.html">看更新日志</a>。',
+    "hero.updates": '2.0.0 有什么变化：<a href="releases.html">看更新日志</a>。',
 
     "modes.title": "一个快捷键，三种模式",
     "modes.lede": "录音时说一句「Agent 模式」之类的口令，就能临时切换这一次的模式。",
     "modes.transcribe.name": "听写",
     "modes.transcribe.body":
-      "纯转写，<strong>完全不经过任何大模型</strong>——听到什么就是什么。Direct 直接写入当前输入框；Review 先停在一个可编辑的浮窗里，让你在文字落地前改掉说错的词。",
+      "纯转写，<strong>识别这一步不经过任何大模型</strong>——听到什么就是什么。Direct 直接写入当前输入框；Review 先停在一个可编辑的浮窗里，让你在文字落地前改掉说错的词。",
     "modes.ask.name": "问答",
     "modes.ask.body":
       "说出问题，浮窗里直接给答案。需要时它会自己联网搜索并注明来源。答案只留在浮窗和剪贴板，永远不会自动写进你正在打字的地方。",
@@ -65,7 +65,7 @@ const COPY = {
       "直接对它说「记住我说 PayPal 的时候是指那家公司」，这些术语和关于你的事实存在本机，之后问答和 Agent 回答时都会带上。",
     "privacy.title": "「本地优先」具体是什么意思",
     "privacy.line":
-      "默认只在本机识别音频，识别完就删除；只有「问答」和「Agent」会把文字发出去，而且只发给你自己配置的模型服务——「听写」完全不经过大模型。其余的一切：历史、记忆、你的 API Key，都存在你自己账户下的本地文件里，不会同步到云端。",
+      "默认只在本机识别音频，识别完就删除；会发出去的只有文字，而且只发给你自己配置的模型服务，只有「问答」和「Agent」会发。但发的不只是你当下问的这一句——最近 10 轮对话会作为上下文一起带上，包括你刚刚听写的内容，这一步没有开关可以关掉。其余的一切：历史、记忆、你的 API Key，都存在你自己账户下的本地文件里，不会同步到云端。",
 
     "closing.title": "开始使用",
     "closing.body":
@@ -83,6 +83,14 @@ const COPY = {
     "releases.heading.fixed": "修复",
     "releases.heading.new": "新增",
     "releases.heading.knownGaps": "已知未做",
+
+    "releases.200.date": "2026年8月25日",
+    "releases.200.summary":
+      "这个版本的头条不是修复，而是一次主动的承诺变更：`问答` 和 `Agent` 现在都会带上最近的对话作为上下文，`听写` 的内容也在其中，而且没有开关能关掉。",
+    "releases.200.new.1":
+      "`问答` 和 `Agent` 的请求现在会自动带上最近 10 轮对话作为上下文，三种模式的记录都算在内——包括你刚刚听写的那一句。紧接着问的问题、交出去的任务，都能接上刚才说过的话，不用重复一遍。<strong>没有开关可以关掉这一步。</strong>",
+    "releases.200.new.2":
+      "这不是 1.0.0 修过的那个 bug 又犯了：那次是听写内容经由记忆整理悄悄传到云端，与「听写不经过模型」的承诺相悖；这次是产品主动做的决定，而且明说了。音频依然只在本机识别、识别完即删——变的是识别出来的文字会被继续用作上下文，不是听写本身要联网了。",
 
     "releases.120.date": "2026年8月25日",
     "releases.120.summary":
@@ -160,14 +168,14 @@ const COPY = {
     "hero.hudAlt": "Illustration of the OpenType recording overlay",
     "hero.hudCaption": "turn that meeting into a to-do list",
     "hero.hudMode": "Agent",
-    "hero.updates": 'New in 1.2.0: <a href="releases.html">what changed</a>.',
+    "hero.updates": 'New in 2.0.0: <a href="releases.html">what changed</a>.',
 
     "modes.title": "One hotkey, three modes",
     "modes.lede":
       "Say something like “agent mode” mid-recording and this one takes that mode instead.",
     "modes.transcribe.name": "Transcribe",
     "modes.transcribe.body":
-      "Straight transcription, with <strong>no model in the loop at all</strong> — what it heard is what you get. Direct writes straight into the field you were typing in; Review stops in an editable panel first, so you can fix a misheard word before it lands.",
+      "Straight transcription, with <strong>no model in the loop for recognition</strong> — what it heard is what you get. Direct writes straight into the field you were typing in; Review stops in an editable panel first, so you can fix a misheard word before it lands.",
     "modes.ask.name": "Ask",
     "modes.ask.body":
       "Speak a question, get the answer in the overlay. It will search the web when that genuinely helps, and cite what it used. The answer stays in the overlay and on your clipboard — it never types itself into whatever you had open.",
@@ -197,7 +205,7 @@ const COPY = {
       "Tell it “remember that when I say PayPal I mean the company”. Your terms and the facts about you stay on this machine, and Ask and Agent draw on them when they answer.",
     "privacy.title": "What “local-first” actually means here",
     "privacy.line":
-      "Audio is transcribed on-device by default and deleted after; only Ask and Agent ever send text, and only to the model provider you configured — Transcribe never touches a model. Everything else, history, memory, your API key, stays in a local file under your own account, with no cloud sync.",
+      "Audio is transcribed on-device by default and deleted after; the only thing that ever leaves is text, and only to the model provider you configured, sent only by Ask and Agent. But what gets sent is more than just what you just asked — the last 10 turns go along as context, dictation included, and there's no switch to turn that off. Everything else, history, memory, your API key, stays in a local file under your own account, with no cloud sync.",
 
     "closing.title": "Get started",
     "closing.body":
@@ -215,6 +223,14 @@ const COPY = {
     "releases.heading.fixed": "Fixed",
     "releases.heading.new": "New",
     "releases.heading.knownGaps": "Known gaps",
+
+    "releases.200.date": "August 25, 2026",
+    "releases.200.summary":
+      "The headline this time isn't a fix — it's a deliberate change to a stated promise: Ask and Agent now carry recent conversation as context, dictation included, with no switch to turn it off.",
+    "releases.200.new.1":
+      "Ask and Agent requests now automatically carry the last 10 turns as context, and all three modes count toward that window — dictation included. A question or task can build on something you just dictated, without repeating it. <strong>There's no switch to turn this off.</strong>",
+    "releases.200.new.2":
+      "This isn't the 1.0.0 bug come back: that one was dictation quietly reaching the cloud through memory consolidation, against the promise that dictation never touches a model. This is a deliberate, stated decision. Audio is still recognized on-device and deleted right after — what changed is that the recognized text gets reused as context, not that dictation itself now needs the network.",
 
     "releases.120.date": "August 25, 2026",
     "releases.120.summary":

@@ -6,7 +6,7 @@
     <title>Release notes — OpenType</title>
     <meta
       name="description"
-      content="What changed in each OpenType release, from 1.0.0 to 1.2.0 — condensed, honest about what still doesn't work, and linked to the full notes on GitHub."
+      content="What changed in each OpenType release, from 1.0.0 to 2.0.0 — condensed, honest about what still doesn't work, and linked to the full notes on GitHub."
     />
     <meta name="theme-color" content="#0b0d10" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -15,7 +15,7 @@
     <meta property="og:title" content="Release notes — OpenType" />
     <meta
       property="og:description"
-      content="What changed in each OpenType release, from 1.0.0 to 1.2.0 — condensed, and honest about what still doesn't work."
+      content="What changed in each OpenType release, from 1.0.0 to 2.0.0 — condensed, and honest about what still doesn't work."
     />
     <meta property="og:type" content="website" />
   </head>
@@ -82,12 +82,34 @@
         <div class="shell">
           <div class="releases">
 
+            <!-- ── 2.0.0 ─────────────────────────────────────────────── -->
+            <article class="release" id="v2-0-0">
+              <div class="release__head">
+                <h2 class="release__version">
+                  2.0.0
+                  <span class="release__badge" data-i18n="releases.current">Current</span>
+                </h2>
+                <time class="release__date" datetime="2026-08-25" data-i18n="releases.200.date">August 25, 2026</time>
+              </div>
+
+              <p class="release__summary" data-i18n="releases.200.summary">The headline this time isn't a fix — it's a deliberate change to a stated promise: Ask and Agent now carry recent conversation as context, dictation included, with no switch to turn it off.</p>
+
+              <div class="release__section">
+                <h3 data-i18n="releases.heading.new">New</h3>
+                <ul class="release__list">
+                  <li data-i18n="releases.200.new.1">Ask and Agent requests now automatically carry the last 10 turns as context, and all three modes count toward that window — dictation included. A question or task can build on something you just dictated, without repeating it. <strong>There's no switch to turn this off.</strong></li>
+                  <li data-i18n="releases.200.new.2">This isn't the 1.0.0 bug come back: that one was dictation quietly reaching the cloud through memory consolidation, against the promise that dictation never touches a model. This is a deliberate, stated decision. Audio is still recognized on-device and deleted right after — what changed is that the recognized text gets reused as context, not that dictation itself now needs the network.</li>
+                </ul>
+              </div>
+
+              <a class="release__link" href="https://github.com/iyidgnaw/OpenType/releases/tag/v2.0.0" target="_blank" rel="noopener" data-i18n="releases.fullNotes">Full notes and download on GitHub →</a>
+            </article>
+
             <!-- ── 1.2.0 ─────────────────────────────────────────────── -->
             <article class="release" id="v1-2-0">
               <div class="release__head">
                 <h2 class="release__version">
                   1.2.0
-                  <span class="release__badge" data-i18n="releases.current">Current</span>
                 </h2>
                 <time class="release__date" datetime="2026-08-25" data-i18n="releases.120.date">August 25, 2026</time>
               </div>

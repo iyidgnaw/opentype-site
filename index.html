@@ -103,7 +103,7 @@
             <span class="hero__note" data-i18n="hero.note">Free and open source · Apple Silicon required</span>
           </div>
 
-          <p class="hero__updates" data-i18n="hero.updates">New in 1.2.0: <a href="releases.html">what changed</a>.</p>
+          <p class="hero__updates" data-i18n="hero.updates">New in 2.0.0: <a href="releases.html">what changed</a>.</p>
 
           <!-- Echoes the app's own recording pill: a bottom-centre HUD that
                listens, then morphs into the answer. -->
@@ -180,7 +180,7 @@
                 <span class="clip__tag" data-i18n="modes.clipMuted" data-i18n-label="modes.transcribe.clipAlt">Silent · loops</span>
               </div>
               <h3 class="mode__name" data-i18n="modes.transcribe.name">Transcribe</h3>
-              <p class="mode__body" data-i18n="modes.transcribe.body">Straight transcription, with <strong>no model in the loop at all</strong> — what it heard is what you get. Direct writes straight into the field you were typing in; Review stops in an editable panel first, so you can fix a misheard word before it lands.</p>
+              <p class="mode__body" data-i18n="modes.transcribe.body">Straight transcription, with <strong>no model in the loop for recognition</strong> — what it heard is what you get. Direct writes straight into the field you were typing in; Review stops in an editable panel first, so you can fix a misheard word before it lands.</p>
             </article>
 
             <article class="mode">
@@ -251,7 +251,7 @@
       <section class="section" id="privacy">
         <div class="shell privacy">
           <h2 class="section__title" data-i18n="privacy.title">What “local-first” actually means here</h2>
-          <p class="privacy__line" data-i18n="privacy.line">Audio is transcribed on-device by default and deleted after; only Ask and Agent ever send text, and only to the model provider you configured — Transcribe never touches a model. Everything else, history, memory, your API key, stays in a local file under your own account, with no cloud sync.</p>
+          <p class="privacy__line" data-i18n="privacy.line">Audio is transcribed on-device by default and deleted after; the only thing that ever leaves is text, and only to the model provider you configured, sent only by Ask and Agent. But what gets sent is more than just what you just asked — the last 10 turns go along as context, dictation included, and there's no switch to turn that off. Everything else, history, memory, your API key, stays in a local file under your own account, with no cloud sync.</p>
         </div>
       </section>
 
