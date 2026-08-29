@@ -6,7 +6,7 @@
     <title>Release notes — OpenType</title>
     <meta
       name="description"
-      content="What changed in each OpenType release, from 1.0.0 to 2.1.0 — condensed, honest about what still doesn't work, and linked to the full notes on GitHub."
+      content="What changed in each OpenType release, from 1.0.0 to 2.1.1 — condensed, honest about what still doesn't work, and linked to the full notes on GitHub."
     />
     <meta name="theme-color" content="#0b0d10" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -15,7 +15,7 @@
     <meta property="og:title" content="Release notes — OpenType" />
     <meta
       property="og:description"
-      content="What changed in each OpenType release, from 1.0.0 to 2.1.0 — condensed, and honest about what still doesn't work."
+      content="What changed in each OpenType release, from 1.0.0 to 2.1.1 — condensed, and honest about what still doesn't work."
     />
     <meta property="og:type" content="website" />
   </head>
@@ -82,12 +82,42 @@
         <div class="shell">
           <div class="releases">
 
+            <!-- ── 2.1.1 ─────────────────────────────────────────────── -->
+            <article class="release" id="v2-1-1">
+              <div class="release__head">
+                <h2 class="release__version">
+                  2.1.1
+                  <span class="release__badge" data-i18n="releases.current">Current</span>
+                </h2>
+                <time class="release__date" datetime="2026-08-29" data-i18n="releases.211.date">August 29, 2026</time>
+              </div>
+
+              <p class="release__summary" data-i18n="releases.211.summary">2.1.0 moved Skills and Agents into the interface. 2.1.1 fixes something nobody had caught: every time "Clear local data" actually deleted something, it told you it had failed.</p>
+
+              <div class="release__section">
+                <h3 data-i18n="releases.heading.fixed">Fixed</h3>
+                <ul class="release__list">
+                  <li data-i18n="releases.211.fixed.1">"Clear local data" reported a failure on every successful reset. The speech service answers a deletion with how many rows it removed — a number — while the app decoded that field as a boolean, which always throws. So a reset that really cleared your history was recorded as an error; the only time it appeared to succeed was when there was nothing to delete. Both shapes decode now, and a genuine network or HTTP error is still reported as one.</li>
+                  <li data-i18n="releases.211.fixed.2">Agent run logs had no cap and no way to clear them. Every agent run left a file in run-logs/, growing without bound since day one — and nothing in the product ever read it; a run in progress reads its steps from memory. The newest 50 are kept now, and "Clear local data" clears them too: they record what you asked the agent to do, which is input history.</li>
+                  <li data-i18n="releases.211.fixed.3">The same shape, a second time: clearing run logs failed as a whole if any single file couldn't be deleted — say a concurrent run's own pruning removed it first — turning "deleted most of them" into a reported failure. Each file is handled on its own now, and the count reflects what actually went.</li>
+                </ul>
+              </div>
+
+              <div class="release__section">
+                <h3 data-i18n="releases.heading.knownGaps">Known gaps</h3>
+                <ul class="release__list">
+                  <li data-i18n="releases.211.gaps.1">The statistics panel's figures still come from that append-only audit log, which "Clear local data" still doesn't touch. So the numbers stay put after a clear — 2.1.0 said as much, and 2.1.1 doesn't change it.</li>
+                </ul>
+              </div>
+
+              <a class="release__link" href="https://github.com/iyidgnaw/OpenType/releases/tag/v2.1.1" target="_blank" rel="noopener" data-i18n="releases.fullNotes">Full notes and download on GitHub →</a>
+            </article>
+
             <!-- ── 2.1.0 ─────────────────────────────────────────────── -->
             <article class="release" id="v2-1-0">
               <div class="release__head">
                 <h2 class="release__version">
                   2.1.0
-                  <span class="release__badge" data-i18n="releases.current">Current</span>
                 </h2>
                 <time class="release__date" datetime="2026-08-29" data-i18n="releases.210.date">August 29, 2026</time>
               </div>

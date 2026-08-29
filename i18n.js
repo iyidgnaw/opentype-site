@@ -29,7 +29,7 @@ const COPY = {
     "hero.hudAlt": "OpenType 录音浮层示意",
     "hero.hudCaption": "把刚才那段会议记录整理成待办",
     "hero.hudMode": "Agent",
-    "hero.updates": '2.1.0 有什么变化：<a href="releases.html">看更新日志</a>。',
+    "hero.updates": '2.1.1 有什么变化：<a href="releases.html">看更新日志</a>。',
 
     "modes.title": "一个快捷键，三种模式",
     "modes.lede": "录音时说一句「Agent 模式」之类的口令，就能临时切换这一次的模式。",
@@ -83,6 +83,18 @@ const COPY = {
     "releases.heading.fixed": "修复",
     "releases.heading.new": "新增",
     "releases.heading.knownGaps": "已知未做",
+
+    "releases.211.date": "2026年8月29日",
+    "releases.211.summary":
+      "2.1.0 把 Skill 和 Agent 搬上了界面。2.1.1 修的是一个一直没被发现的老毛病：「清除本地数据」每次真的删掉东西之后，都会告诉你它失败了。",
+    "releases.211.fixed.1":
+      "「清除本地数据」删成功了，却报错。语音服务删完历史返回的是「删掉了几行」——一个数字，而 App 这边按布尔值解码，数字解成布尔必然抛错，于是每一次真正删掉了东西的重置都被记成失败。反过来说，它唯一一次「成功」，是在根本没有历史可删的时候。现在两种返回形状都认，真正的网络或 HTTP 错误仍然照报。",
+    "releases.211.fixed.2":
+      "Agent 的运行日志既没有上限，也清不掉。每跑一次 Agent 就在 `run-logs/` 留下一份文件，从第一天起只增不减——而产品里根本没有任何地方读它，进行中的步骤是从内存里读的。现在只保留最新 50 份，并且「清除本地数据」会一并清掉：它记录的是你让 Agent 做过什么，本来就属于输入历史。",
+    "releases.211.fixed.3":
+      "同一形状的第二处：清运行日志时，只要有一个文件删不掉（比如另一次运行的裁剪刚好抢先删了它），整个请求就会失败，又变成「删掉了大半却报告失败」。现在每个文件独立处理，返回真正删掉的数量。",
+    "releases.211.gaps.1":
+      "统计面板的数字来自那份只追加的审计日志，「清除本地数据」依然不包括它。所以清完数据，统计还是停在原处——这一条 2.1.0 就说过，2.1.1 没有改变它。",
 
     "releases.210.date": "2026年8月29日",
     "releases.210.summary":
@@ -190,7 +202,7 @@ const COPY = {
     "hero.hudAlt": "Illustration of the OpenType recording overlay",
     "hero.hudCaption": "turn that meeting into a to-do list",
     "hero.hudMode": "Agent",
-    "hero.updates": 'New in 2.1.0: <a href="releases.html">what changed</a>.',
+    "hero.updates": 'New in 2.1.1: <a href="releases.html">what changed</a>.',
 
     "modes.title": "One hotkey, three modes",
     "modes.lede":
@@ -245,6 +257,18 @@ const COPY = {
     "releases.heading.fixed": "Fixed",
     "releases.heading.new": "New",
     "releases.heading.knownGaps": "Known gaps",
+
+    "releases.211.date": "August 29, 2026",
+    "releases.211.summary":
+      "2.1.0 moved Skills and Agents into the interface. 2.1.1 fixes something nobody had caught: every time \"Clear local data\" actually deleted something, it told you it had failed.",
+    "releases.211.fixed.1":
+      "\"Clear local data\" reported a failure on every successful reset. The speech service answers a deletion with how many rows it removed — a number — while the app decoded that field as a boolean, which always throws. So a reset that really cleared your history was recorded as an error; the only time it appeared to succeed was when there was nothing to delete. Both shapes decode now, and a genuine network or HTTP error is still reported as one.",
+    "releases.211.fixed.2":
+      "Agent run logs had no cap and no way to clear them. Every agent run left a file in run-logs/, growing without bound since day one — and nothing in the product ever read it; a run in progress reads its steps from memory. The newest 50 are kept now, and \"Clear local data\" clears them too: they record what you asked the agent to do, which is input history.",
+    "releases.211.fixed.3":
+      "The same shape, a second time: clearing run logs failed as a whole if any single file couldn't be deleted — say a concurrent run's own pruning removed it first — turning \"deleted most of them\" into a reported failure. Each file is handled on its own now, and the count reflects what actually went.",
+    "releases.211.gaps.1":
+      "The statistics panel's figures still come from that append-only audit log, which \"Clear local data\" still doesn't touch. So the numbers stay put after a clear — 2.1.0 said as much, and 2.1.1 doesn't change it.",
 
     "releases.210.date": "August 29, 2026",
     "releases.210.summary":
