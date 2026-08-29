@@ -29,7 +29,7 @@ const COPY = {
     "hero.hudAlt": "OpenType 录音浮层示意",
     "hero.hudCaption": "把刚才那段会议记录整理成待办",
     "hero.hudMode": "Agent",
-    "hero.updates": '2.0.0 有什么变化：<a href="releases.html">看更新日志</a>。',
+    "hero.updates": '2.1.0 有什么变化：<a href="releases.html">看更新日志</a>。',
 
     "modes.title": "一个快捷键，三种模式",
     "modes.lede": "录音时说一句「Agent 模式」之类的口令，就能临时切换这一次的模式。",
@@ -83,6 +83,28 @@ const COPY = {
     "releases.heading.fixed": "修复",
     "releases.heading.new": "新增",
     "releases.heading.knownGaps": "已知未做",
+
+    "releases.210.date": "2026年8月29日",
+    "releases.210.summary":
+      "这个版本把两样东西从文件系统和一次性浮层里搬到了界面上：`Skill` 和 `Agent` 现在看得见也改得动，Agent 每一步干了什么会跟着会话一起留下来。代价先说在前面——升级会清空已有的会话记录。",
+    "releases.210.new.1":
+      "设置 → 引擎 →「Skill 与 Agent」是新的管理界面。以前给 Agent 加能力只能往 `~/.opentype` 底下丢文件，丢完也看不出哪几份真的生效了；现在内置的、你自己写的、从 Claude Code 目录读来的三个来源合成一张表，直接在界面里新建和修改。同名时内置优先，你那一份会被明确标成「被内置同名覆盖」——这件事以前是静默发生的。存出来的文件格式没变，仍然能被 Claude Code 直接读。",
+    "releases.210.new.2":
+      "`Agent` 和 `问答` 的执行步骤现在会跟着会话一起存下来。以前那份步骤日志只活在那一次运行的浮层里，关掉就没了，点开历史会话是一片空白；现在任何一条旧会话都能展开，看它当时到底调了哪些工具、按什么顺序。<strong>代价是这次升级会清空已有的会话记录</strong>——存储结构变了，我们选择直接重建而不是迁移。听写历史、实体词典、关于你的记忆都不受影响。",
+    "releases.210.fixed.1":
+      "「Agent 工具」页一直只列出 10 个内置工具。实际上写文件、改文件、移动、扔进废纸篓、按文件名搜索、翻听写历史这 6 个早就给 Agent 加上了，只是界面没跟上。现在 16 个全部列出，其中 8 个会在你机器上留下改动的都标了「有副作用」。用户在这一页问的是「Agent 到底能干什么」，而这个答案以前是错的。",
+    "releases.210.fixed.2":
+      "界面上那些讲原理的说明文字删掉了——文件存在哪、发现顺序是什么、索引怎么工作，这些不该占着设置页的位置。留下来的只有三类：状态与数值、快捷键提示、以及危险操作在弹窗里的后果说明。",
+    "releases.210.fixed.3":
+      "设置的二级页有两行一模一样的标题：共享的页面框架画了一次返回箭头加标题，页面自己又画了一次。「Agent 工具」从一开始就是这样，新的「Skill 与 Agent」也继承了同一个毛病。现在两页都只剩一行。",
+    "releases.210.gaps.1":
+      "Agent 定义仍然只能在任务开头点名调用（「用 writer 帮我写封邮件」）。主 Agent 不会自己在合适的子任务上挑一个来用。",
+    "releases.210.gaps.2":
+      "历史会话里的步骤日志没有耗时——只有步骤本身被存了下来，那一次跑了多久没有。",
+    "releases.210.gaps.3":
+      "统计面板的四个数字来自一份只追加的审计日志，而产品里目前没有任何入口能清空它：「清除本地数据」清的是听写历史，不包括它。所以清完数据之后，统计数字仍然停在原处。",
+    "releases.210.gaps.4":
+      "从 `~/.claude` 读来的 Skill，如果描述是用 YAML 折叠块写的（`description:` 后面跟一个 `>`，正文另起一行），会被读成一个孤零零的 `>`。这一份描述正是模型判断要不要用它的唯一依据，所以那个 Skill 基本不会被想起来。你在 OpenType 里自己新建的 Skill 不受影响。",
 
     "releases.200.date": "2026年8月25日",
     "releases.200.summary":
@@ -168,7 +190,7 @@ const COPY = {
     "hero.hudAlt": "Illustration of the OpenType recording overlay",
     "hero.hudCaption": "turn that meeting into a to-do list",
     "hero.hudMode": "Agent",
-    "hero.updates": 'New in 2.0.0: <a href="releases.html">what changed</a>.',
+    "hero.updates": 'New in 2.1.0: <a href="releases.html">what changed</a>.',
 
     "modes.title": "One hotkey, three modes",
     "modes.lede":
@@ -223,6 +245,28 @@ const COPY = {
     "releases.heading.fixed": "Fixed",
     "releases.heading.new": "New",
     "releases.heading.knownGaps": "Known gaps",
+
+    "releases.210.date": "August 29, 2026",
+    "releases.210.summary":
+      "This release moves two things out of the filesystem and out of a one-shot panel and into the interface: Skills and Agents are now visible and editable, and every step an Agent took stays with the conversation. The cost is stated up front — upgrading clears your existing conversations.",
+    "releases.210.new.1":
+      "Settings → Engines → \"Skill 与 Agent\" is a new management page. Extending the Agent used to mean dropping files into ~/.opentype and having no way to see which ones actually took effect. Now the three sources — built in, your own, and whatever is read from your Claude Code directory — appear in one table you can create and edit in place. When a name collides the built-in wins, and your copy is labelled as shadowed rather than silently ignored, which is what used to happen. The files themselves are unchanged and still readable by Claude Code.",
+    "releases.210.new.2":
+      "Agent and Ask now store their execution steps alongside the conversation. That log used to live only in the panel of the run that produced it — close it and it was gone, and opening an old conversation showed nothing. Now any past conversation expands to show which tools ran and in what order. <strong>The cost is that upgrading clears your existing conversations</strong> — the storage shape changed and we chose to rebuild rather than migrate. Dictation history, the entity dictionary, and what the app remembers about you are untouched.",
+    "releases.210.fixed.1":
+      "The \"Agent tools\" page listed 10 built-in tools. In reality the Agent had already gained six more — write a file, edit one, move one, put one in the Trash, find files by name, and read back dictation history — and the page never caught up. All 16 are listed now, with the 8 that leave something changed on your machine marked as having side effects. The question people open that page to answer is what the Agent can actually do, and the answer it gave was wrong.",
+    "releases.210.fixed.2":
+      "The explanatory copy is gone from the interface — where files live, what order things are discovered in, how the index works. None of that earns space in Settings. What stays is state and values, keyboard hints, and the consequence line a destructive action shows in its own dialog.",
+    "releases.210.fixed.3":
+      "Settings sub-pages drew their title twice — once from the shared page chrome, once by the page itself. \"Agent tools\" had shipped that way from the start, and the new \"Skill 与 Agent\" page inherited the same mistake. Both show one title now.",
+    "releases.210.gaps.1":
+      "An agent definition still has to be named at the start of the task (\"use writer to draft an email\"). The main agent won't pick one for a subtask on its own.",
+    "releases.210.gaps.2":
+      "A step log in a past conversation has no elapsed time — the steps were stored, how long the run took was not.",
+    "releases.210.gaps.3":
+      "The four numbers in the statistics panel are computed from an append-only audit log, and nothing in the product clears it: \"Clear local data\" clears dictation history, not that. So after clearing your data, the statistics stay where they were.",
+    "releases.210.gaps.4":
+      "A Skill read from ~/.claude whose description uses a YAML folded block (a bare > after description:, text on the following lines) comes through as a lone \">\". That description is the only thing the model sees when deciding whether to use the skill, so such a skill effectively never gets picked. Skills you create inside OpenType are unaffected.",
 
     "releases.200.date": "August 25, 2026",
     "releases.200.summary":

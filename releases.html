@@ -6,7 +6,7 @@
     <title>Release notes — OpenType</title>
     <meta
       name="description"
-      content="What changed in each OpenType release, from 1.0.0 to 2.0.0 — condensed, honest about what still doesn't work, and linked to the full notes on GitHub."
+      content="What changed in each OpenType release, from 1.0.0 to 2.1.0 — condensed, honest about what still doesn't work, and linked to the full notes on GitHub."
     />
     <meta name="theme-color" content="#0b0d10" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -15,7 +15,7 @@
     <meta property="og:title" content="Release notes — OpenType" />
     <meta
       property="og:description"
-      content="What changed in each OpenType release, from 1.0.0 to 2.0.0 — condensed, and honest about what still doesn't work."
+      content="What changed in each OpenType release, from 1.0.0 to 2.1.0 — condensed, and honest about what still doesn't work."
     />
     <meta property="og:type" content="website" />
   </head>
@@ -82,12 +82,53 @@
         <div class="shell">
           <div class="releases">
 
+            <!-- ── 2.1.0 ─────────────────────────────────────────────── -->
+            <article class="release" id="v2-1-0">
+              <div class="release__head">
+                <h2 class="release__version">
+                  2.1.0
+                  <span class="release__badge" data-i18n="releases.current">Current</span>
+                </h2>
+                <time class="release__date" datetime="2026-08-29" data-i18n="releases.210.date">August 29, 2026</time>
+              </div>
+
+              <p class="release__summary" data-i18n="releases.210.summary">This release moves two things out of the filesystem and out of a one-shot panel and into the interface: Skills and Agents are now visible and editable, and every step an Agent took stays with the conversation. The cost is stated up front — upgrading clears your existing conversations.</p>
+
+              <div class="release__section">
+                <h3 data-i18n="releases.heading.new">New</h3>
+                <ul class="release__list">
+                  <li data-i18n="releases.210.new.1">Settings → Engines → "Skill 与 Agent" is a new management page. Extending the Agent used to mean dropping files into ~/.opentype and having no way to see which ones actually took effect. Now the three sources — built in, your own, and whatever is read from your Claude Code directory — appear in one table you can create and edit in place. When a name collides the built-in wins, and your copy is labelled as shadowed rather than silently ignored, which is what used to happen. The files themselves are unchanged and still readable by Claude Code.</li>
+                  <li data-i18n="releases.210.new.2">Agent and Ask now store their execution steps alongside the conversation. That log used to live only in the panel of the run that produced it — close it and it was gone, and opening an old conversation showed nothing. Now any past conversation expands to show which tools ran and in what order. <strong>The cost is that upgrading clears your existing conversations</strong> — the storage shape changed and we chose to rebuild rather than migrate. Dictation history, the entity dictionary, and what the app remembers about you are untouched.</li>
+                </ul>
+              </div>
+
+              <div class="release__section">
+                <h3 data-i18n="releases.heading.fixed">Fixed</h3>
+                <ul class="release__list">
+                  <li data-i18n="releases.210.fixed.1">The "Agent tools" page listed 10 built-in tools. In reality the Agent had already gained six more — write a file, edit one, move one, put one in the Trash, find files by name, and read back dictation history — and the page never caught up. All 16 are listed now, with the 8 that leave something changed on your machine marked as having side effects. The question people open that page to answer is what the Agent can actually do, and the answer it gave was wrong.</li>
+                  <li data-i18n="releases.210.fixed.2">The explanatory copy is gone from the interface — where files live, what order things are discovered in, how the index works. None of that earns space in Settings. What stays is state and values, keyboard hints, and the consequence line a destructive action shows in its own dialog.</li>
+                  <li data-i18n="releases.210.fixed.3">Settings sub-pages drew their title twice — once from the shared page chrome, once by the page itself. "Agent tools" had shipped that way from the start, and the new "Skill 与 Agent" page inherited the same mistake. Both show one title now.</li>
+                </ul>
+              </div>
+
+              <div class="release__section">
+                <h3 data-i18n="releases.heading.knownGaps">Known gaps</h3>
+                <ul class="release__list">
+                  <li data-i18n="releases.210.gaps.1">An agent definition still has to be named at the start of the task ("use writer to draft an email"). The main agent won't pick one for a subtask on its own.</li>
+                  <li data-i18n="releases.210.gaps.2">A step log in a past conversation has no elapsed time — the steps were stored, how long the run took was not.</li>
+                  <li data-i18n="releases.210.gaps.3">The four numbers in the statistics panel are computed from an append-only audit log, and nothing in the product clears it: "Clear local data" clears dictation history, not that. So after clearing your data, the statistics stay where they were.</li>
+                  <li data-i18n="releases.210.gaps.4">A Skill read from ~/.claude whose description uses a YAML folded block (a bare &gt; after description:, text on the following lines) comes through as a lone "&gt;". That description is the only thing the model sees when deciding whether to use the skill, so such a skill effectively never gets picked. Skills you create inside OpenType are unaffected.</li>
+                </ul>
+              </div>
+
+              <a class="release__link" href="https://github.com/iyidgnaw/OpenType/releases/tag/v2.1.0" target="_blank" rel="noopener" data-i18n="releases.fullNotes">Full notes and download on GitHub →</a>
+            </article>
+
             <!-- ── 2.0.0 ─────────────────────────────────────────────── -->
             <article class="release" id="v2-0-0">
               <div class="release__head">
                 <h2 class="release__version">
                   2.0.0
-                  <span class="release__badge" data-i18n="releases.current">Current</span>
                 </h2>
                 <time class="release__date" datetime="2026-08-25" data-i18n="releases.200.date">August 25, 2026</time>
               </div>
