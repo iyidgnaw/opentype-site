@@ -29,7 +29,7 @@ const COPY = {
     "hero.hudAlt": "OpenType 录音浮层示意",
     "hero.hudCaption": "把刚才那段会议记录整理成待办",
     "hero.hudMode": "Agent",
-    "hero.updates": '2.1.1 有什么变化：<a href="releases.html">看更新日志</a>。',
+    "hero.updates": '2.1.2 有什么变化：<a href="releases.html">看更新日志</a>。',
 
     "modes.title": "一个快捷键，三种模式",
     "modes.lede": "录音时说一句「Agent 模式」之类的口令，就能临时切换这一次的模式。",
@@ -83,6 +83,20 @@ const COPY = {
     "releases.heading.fixed": "修复",
     "releases.heading.new": "新增",
     "releases.heading.knownGaps": "已知未做",
+
+    "releases.212.date": "2026年8月31日",
+    "releases.212.summary":
+      "这一版两个方向各进一步：每个 Agent 任务现在都限定在它自己的工作目录里，不会跑偏到别的地方；以及听写历史终于会在你「就地纠错」之后跟着变——纠错窗口把替换后的整段文本原样写回历史与记忆，而不是永远记着你纠正掉的那个错误版本。",
+    "releases.212.new.1":
+      "每个 Agent 任务现在从它自己的工作目录出发。以前 Agent 的默认工作目录是你整个主目录 `~`，它想搜到哪里就搜到哪里；现在每个 `agent` 任务可以带一个明确的工作目录，`bash`/`python` 的缺省 `cwd`、`glob`/`list_dir`/`grep` 的缺省搜索根、以及所有相对路径都会先落到这个目录上，绝对路径和 `~` 开头的路径保持原样。「这个项目的测试为什么挂了」这类话，Agent 不会再从主目录一路往上瞎找。",
+    "releases.212.new.2":
+      "「就地纠错」之后，听写历史和记忆会跟着变。在 Direct/Tidy 模式下交付一段文字后，如果通过纠错窗口当场改掉了其中某个错词——App 只把替换后的那个词粘回目标应用，而历史与后续问答/Agent 的记忆上下文里记的是纠错前的整段文字，等于把用户明明白白纠正过的东西持续学错。现在纯在本机、纯规则地重建出纠错后的整段文本回写历史：选中词在整段里只出现一次才安全改写，缺席或重复就整次放弃、绝不去猜。",
+    "releases.212.fixed.1":
+      "`grep` 不带路径时不再从 `~/Desktop` 和 `~/Downloads` 乱搜——它和其他几个首方工具一致，缺 `path` 时落到当前任务的工作目录，配上上面那条目录限定才真的自洽。",
+    "releases.212.gaps.1":
+      "就地纠错是一条纯本地的规则改写，只在选中内容在整段文字里**恰好出现一次**时才安全。如果同一个错词在交付的整段里出现了两次以上，这一版选择不动历史——因为只有文本、看不到目标应用里那个实时的选区，它没法确定你指的是哪一处，宁可不改。",
+    "releases.212.gaps.2":
+      "这个工作目录是**单个任务**层面的，产品界面里还没有一个明确的地方让你给 Agent 设置它；现在由调用者通过 API 传入，缺省仍是你的主目录。",
 
     "releases.211.date": "2026年8月29日",
     "releases.211.summary":
@@ -202,7 +216,7 @@ const COPY = {
     "hero.hudAlt": "Illustration of the OpenType recording overlay",
     "hero.hudCaption": "turn that meeting into a to-do list",
     "hero.hudMode": "Agent",
-    "hero.updates": 'New in 2.1.1: <a href="releases.html">what changed</a>.',
+    "hero.updates": 'New in 2.1.2: <a href="releases.html">what changed</a>.',
 
     "modes.title": "One hotkey, three modes",
     "modes.lede":
@@ -269,6 +283,20 @@ const COPY = {
       "The same shape, a second time: clearing run logs failed as a whole if any single file couldn't be deleted — say a concurrent run's own pruning removed it first — turning \"deleted most of them\" into a reported failure. Each file is handled on its own now, and the count reflects what actually went.",
     "releases.211.gaps.1":
       "The statistics panel's figures still come from that append-only audit log, which \"Clear local data\" still doesn't touch. So the numbers stay put after a clear — 2.1.0 said as much, and 2.1.1 doesn't change it.",
+
+    "releases.212.date": "August 31, 2026",
+    "releases.212.summary":
+      "Two forwards at once: each Agent run now stays scoped to its own working directory instead of wandering, and the dictation history finally updates when you correct something in place — the correction window writes the corrected full text back into history and memory, instead of forever learning the exact wrong version you just fixed.",
+    "releases.212.new.1":
+      "Each Agent run now starts from its own working directory. Previously an agent's default working directory was your whole home directory, so it could search anywhere. Now every agent task can carry an explicit working directory: `bash`/`python` default their `cwd` to it, `glob`/`list_dir`/`grep` default their search root to it, and relative paths resolve against it — while absolute paths and `~`-prefixed ones stay untouched. \"Why is this project's test failing?\" no longer lets the Agent climb up from your home directory.",
+    "releases.212.new.2":
+      "History and memory now follow after an in-place correction. When you fix a misheard word through the correction window in Direct/Tidy mode, the app only pastes the replacement back into the target app — but history and the recent-activity context remember the whole pre-correction sentence, which is exactly the text you just corrected. Now the corrected whole is rebuilt, purely locally and by rules, and written back: only when the corrected span occurs exactly once in the delivered text; an absent or repeated selection rewrites nothing, never a guess.",
+    "releases.212.fixed.1":
+      "`grep` with no path no longer wanders off into ~/Desktop and ~/Downloads. It now falls back to the current run's working directory like the other first-party tools, which only makes sense once those directories actually apply.",
+    "releases.212.gaps.1":
+      "An in-place correction is a purely local rule-based rewrite, and it is only safe when the corrected span occurs **exactly once** in the whole delivered text. If the same typo appears twice or more, this release leaves history alone — with only text and no live selection range from the target app, it cannot tell which occurrence you meant, and prefers not to guess.",
+    "releases.212.gaps.2":
+      "The working directory is per-run, but there is no dedicated place in the app UI to set it for the Agent yet. It is currently passed in by the caller through the API; the default remains your home directory.",
 
     "releases.210.date": "August 29, 2026",
     "releases.210.summary":

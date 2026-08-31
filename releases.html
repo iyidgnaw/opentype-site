@@ -6,7 +6,7 @@
     <title>Release notes — OpenType</title>
     <meta
       name="description"
-      content="What changed in each OpenType release, from 1.0.0 to 2.1.1 — condensed, honest about what still doesn't work, and linked to the full notes on GitHub."
+      content="What changed in each OpenType release, from 1.0.0 to 2.1.2 — condensed, honest about what still doesn't work, and linked to the full notes on GitHub."
     />
     <meta name="theme-color" content="#0b0d10" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -82,12 +82,49 @@
         <div class="shell">
           <div class="releases">
 
+            <!-- ── 2.1.2 ─────────────────────────────────────────────── -->
+            <article class="release" id="v2-1-2">
+              <div class="release__head">
+                <h2 class="release__version">
+                  2.1.2
+                  <span class="release__badge" data-i18n="releases.current">Current</span>
+                </h2>
+                <time class="release__date" datetime="2026-08-31" data-i18n="releases.212.date">August 31, 2026</time>
+              </div>
+
+              <p class="release__summary" data-i18n="releases.212.summary">Two forwards at once: each Agent run now stays scoped to its own working directory instead of wandering, and the dictation history finally updates when you correct something in place — the correction window writes the corrected full text back into history and memory, instead of forever learning the exact wrong version you just fixed.</p>
+
+              <div class="release__section">
+                <h3 data-i18n="releases.heading.new">New</h3>
+                <ul class="release__list">
+                  <li data-i18n="releases.212.new.1">Each Agent run now starts from its own working directory. Previously an agent's default working directory was your whole home directory, so it could search anywhere. Now every agent task can carry an explicit working directory: `bash`/`python` default their `cwd` to it, `glob`/`list_dir`/`grep` default their search root to it, and relative paths resolve against it — while absolute paths and `~`-prefixed ones stay untouched.</li>
+                  <li data-i18n="releases.212.new.2">History and memory now follow after an in-place correction. When you fix a misheard word through the correction window in Direct/Tidy mode, the app only pastes the replacement back into the target app — but history and the recent-activity context remember the whole pre-correction sentence, which is exactly the text you just corrected. Now the corrected whole is rebuilt, purely locally and by rules, and written back: only when the corrected span occurs exactly once in the delivered text; an absent or repeated selection rewrites nothing, never a guess.</li>
+                </ul>
+              </div>
+
+              <div class="release__section">
+                <h3 data-i18n="releases.heading.fixed">Fixed</h3>
+                <ul class="release__list">
+                  <li data-i18n="releases.212.fixed.1">`grep` with no path no longer wanders off into ~/Desktop and ~/Downloads. It now falls back to the current run's working directory like the other first-party tools.</li>
+                </ul>
+              </div>
+
+              <div class="release__section">
+                <h3 data-i18n="releases.heading.knownGaps">Known gaps</h3>
+                <ul class="release__list">
+                  <li data-i18n="releases.212.gaps.1">An in-place correction is a purely local rule-based rewrite, and it is only safe when the corrected span occurs **exactly once** in the whole delivered text. If the same typo appears twice or more, this release leaves history alone — with only text and no live selection range from the target app, it cannot tell which occurrence you meant, and prefers not to guess.</li>
+                  <li data-i18n="releases.212.gaps.2">The working directory is per-run, but there is no dedicated place in the app UI to set it for the Agent yet. It is currently passed in by the caller through the API; the default remains your home directory.</li>
+                </ul>
+              </div>
+
+              <a class="release__link" href="https://github.com/iyidgnaw/OpenType/releases/tag/v2.1.2" target="_blank" rel="noopener" data-i18n="releases.fullNotes">Full notes and download on GitHub →</a>
+            </article>
+
             <!-- ── 2.1.1 ─────────────────────────────────────────────── -->
             <article class="release" id="v2-1-1">
               <div class="release__head">
                 <h2 class="release__version">
                   2.1.1
-                  <span class="release__badge" data-i18n="releases.current">Current</span>
                 </h2>
                 <time class="release__date" datetime="2026-08-29" data-i18n="releases.211.date">August 29, 2026</time>
               </div>
